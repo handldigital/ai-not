@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PR522 Prompter evidence</title></head><body><p id="aicac-qa-stamp">SHA 0561631f429301c8b18edc9f76343ba6832895f3 · PR522 / #517 AICAC-PROMPTER</p><section><h2>AC1 baseline recorded with no alert</h2><p class="pass">AC1 pass</p><dl><dt>baseline</dt><dd>yes</dd><dt>alerted</dt><dd>no</dd><dt>mails</dt><dd>0</dd><dt>stored hash</dt><dd><code>d7c478856565114b8d8e40b03f72064352a13fd4a186372273456577cea5a30c</code></dd><dt>instruction text in page/state</dt><dd>absent</dd></dl><div class="ui wrap"><div class="wrap"><h1>Prompter</h1><p class="description">Watches the hidden system instruction each plugin sends with its AI calls. First sighting is a baseline. A later change alerts once. The instruction text is never stored or shown.</p><p class="description">Off by default. Observability only — never changes Allow or Deny.</p><form method="post" action="https://example.test/wp-admin/admin-post.php"><input type="hidden" name="action" value="handl_aicac_prompter_save" /><input type="hidden" name="handl_aicac_prompter_present" value="1" /><input type="hidden" name="_wpnonce" value="testnonce" /><p><label><input type="checkbox" name="handl_aicac_prompter_enabled" value="1"  checked="checked" /> Watch system-instruction fingerprints</label></p><input type="submit" name="submit" class="button" value="Save Prompter" /></form><table class="widefat striped" style="max-width:64em;"><thead><tr><th>Plugin</th><th>Fingerprint age</th><th>Changes (90 days)</th><th>Last change</th><th>With version change</th></tr></thead><tbody><tr><td>acme/acme.php<br /><code>acme/acme.php</code></td><td>0 days</td><td>0</td><td>—</td><td>No</td></tr></tbody></table></div></div></section><section><h2>AC2 changed system instruction raises one alert</h2><p class="pass">AC2 pass</p><dl><dt>alerted</dt><dd>yes</dd><dt>mail count</dt><dd>1</dd><dt>subject</dt><dd>[Test Site] HandL: acme/acme.php changed its AI system instruction</dd><dt>instruction text in alert</dt><dd>absent</dd></dl><pre>--handl_aicac_08373975848ab549b30eabe786413d7f
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+HandL AI Connector Access Control
+Site: Test Site
+
+This message is from HandL AI Connector Access Control on your WordPress site.
+
+=== HandL message ===
+HandL AI Connector Access Control — system instruction change
+
+Plugin: acme/acme.php
+Installed version: 1.0.0
+
+The alert does not include the instruction text. Prompter records a salted fingerprint only.
+
+Open the Prompter screen:
+https://example.test/wp-admin/admin.php?page=handl-aicac-prompter
+
+=== End HandL message ===
+
+You received this because alerts or reports are turned on for this site.
+Manage HandL AI Connector Access Control settings:
+https://example.test/wp-admin/admin.php?page=handl-aicac
+
+--handl_aicac_08373975848ab549b30eabe786413d7f
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;font-family:sans-serif;font-size:14px;line-height:1.45;color:#111;&quot;&gt;&lt;p&gt;&lt;strong&gt;HandL AI Connector Access Control&lt;/strong&gt;&lt;br /&gt;Site: Test Site&lt;/p&gt;&lt;p&gt;This message is from HandL AI Connector Access Control on your WordPress site.&lt;/p&gt;&lt;hr /&gt;&lt;div&gt;HandL AI Connector Access Control — system instruction change&lt;br&gt;
+&lt;br&gt;
+Plugin: acme/acme.php&lt;br&gt;
+Installed version: 1.0.0&lt;br&gt;
+&lt;br&gt;
+The alert does not include the instruction text. Prompter records a salted fingerprint only.&lt;br&gt;
+&lt;br&gt;
+Open the Prompter screen:&lt;br&gt;
+https://example.test/wp-admin/admin.php?page=handl-aicac-prompter&lt;/div&gt;&lt;hr /&gt;&lt;p&gt;You received this because alerts or reports are turned on for this site.&lt;/p&gt;&lt;p&gt;Manage HandL AI Connector Access Control settings:&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://example.test/wp-admin/admin.php?page=handl-aicac&quot;&gt;https://example.test/wp-admin/admin.php?page=handl-aicac&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;
+--handl_aicac_08373975848ab549b30eabe786413d7f--
+</pre><div class="ui wrap"><div class="wrap"><h1>Prompter</h1><p class="description">Watches the hidden system instruction each plugin sends with its AI calls. First sighting is a baseline. A later change alerts once. The instruction text is never stored or shown.</p><p class="description">Off by default. Observability only — never changes Allow or Deny.</p><form method="post" action="https://example.test/wp-admin/admin-post.php"><input type="hidden" name="action" value="handl_aicac_prompter_save" /><input type="hidden" name="handl_aicac_prompter_present" value="1" /><input type="hidden" name="_wpnonce" value="testnonce" /><p><label><input type="checkbox" name="handl_aicac_prompter_enabled" value="1"  checked="checked" /> Watch system-instruction fingerprints</label></p><input type="submit" name="submit" class="button" value="Save Prompter" /></form><table class="widefat striped" style="max-width:64em;"><thead><tr><th>Plugin</th><th>Fingerprint age</th><th>Changes (90 days)</th><th>Last change</th><th>With version change</th></tr></thead><tbody><tr><td>acme/acme.php<br /><code>acme/acme.php</code></td><td>0 days</td><td>1</td><td>2023-11-14</td><td>No</td></tr></tbody></table></div></div></section><section><h2>AC3 stored row is fingerprint not instruction text</h2><p class="pass">AC3 pass</p><dl><dt>stored hash</dt><dd><code>73af504337fc6393f2313e1cbe5b883e092b19d04257e035e308397c84359c9a</code></dd><dt>length</dt><dd>30</dd><dt>instruction text in option JSON</dt><dd>absent</dd><dt>readme.txt</dt><dd>untouched</dd></dl><pre>{&quot;acme\/acme.php&quot;:{&quot;hash&quot;:&quot;73af504337fc6393f2313e1cbe5b883e092b19d04257e035e308397c84359c9a&quot;,&quot;length&quot;:30,&quot;first_seen&quot;:1700000020,&quot;last_seen&quot;:1700000020,&quot;version&quot;:&quot;1.0.0&quot;,&quot;changes&quot;:[{&quot;ts&quot;:1700000020,&quot;version&quot;:&quot;1.0.0&quot;,&quot;coincided&quot;:false}]}}</pre></section></body></html>

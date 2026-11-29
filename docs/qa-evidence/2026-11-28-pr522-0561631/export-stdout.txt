@@ -1,0 +1,12 @@
+{
+    "ok": true,
+    "sha": "0561631f429301c8b18edc9f76343ba6832895f3",
+    "ac1": true,
+    "ac2": true,
+    "ac3": true,
+    "readme_ok": true,
+    "fp1": "d7c478856565114b8d8e40b03f72064352a13fd4a186372273456577cea5a30c",
+    "fp2": "73af504337fc6393f2313e1cbe5b883e092b19d04257e035e308397c84359c9a",
+    "mail_count": 1,
+    "out": "\/Users\/handl\/.buzz\/.scratch\/pr522-export.html"
+}

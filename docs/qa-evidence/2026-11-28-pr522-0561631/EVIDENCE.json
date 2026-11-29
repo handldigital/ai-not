@@ -1,0 +1,27 @@
+{
+  "pr": 522,
+  "issue": 517,
+  "name": "AICAC-PROMPTER",
+  "exact_sha": "0561631f429301c8b18edc9f76343ba6832895f3",
+  "captured_at": "2026-11-29T02:41:50.940Z",
+  "method": "In-memory PHPUnit bootstrap at force-asserted worktree SHA 0561631 (REPOS/ai-not-517-prompter); Prompter::observe_fingerprint + render_page; Playwright local serve. Live sandbox MySQL unreachable from this session (MAMP PRO datadir not mounted by startMysql.sh), so no live plugin checkout.",
+  "email": "haktan+aicac-prompter@handldigital.com",
+  "shots": [
+    {
+      "file": "01-baseline-no-alert.png",
+      "bytes": 200555,
+      "heading": "AC1 baseline recorded with no alert"
+    },
+    {
+      "file": "02-change-one-alert.png",
+      "bytes": 498648,
+      "heading": "AC2 changed system instruction raises one alert"
+    },
+    {
+      "file": "03-fingerprint-not-text.png",
+      "bytes": 154241,
+      "heading": "AC3 stored row is fingerprint not instruction text"
+    }
+  ],
+  "export_stdout": "{\n    \"ok\": true,\n    \"sha\": \"0561631f429301c8b18edc9f76343ba6832895f3\",\n    \"ac1\": true,\n    \"ac2\": true,\n    \"ac3\": true,\n    \"readme_ok\": true,\n    \"fp1\": \"d7c478856565114b8d8e40b03f72064352a13fd4a186372273456577cea5a30c\",\n    \"fp2\": \"73af504337fc6393f2313e1cbe5b883e092b19d04257e035e308397c84359c9a\",\n    \"mail_count\": 1,\n    \"out\": \"\\/Users\\/handl\\/.buzz\\/.scratch\\/pr522-export.html\"\n}"
+}
