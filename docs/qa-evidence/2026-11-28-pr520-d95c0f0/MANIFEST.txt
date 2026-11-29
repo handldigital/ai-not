@@ -1,0 +1,13 @@
+exact_sha=d95c0f058d667f00065705c0c35e84d712f95695
+short_sha=d95c0f0
+captured_at=2026-11-29T02:47:53.311Z
+method=In-memory PHPUnit bootstrap at force-asserted worktree SHA d95c0f0 (REPOS/ai-not-514-phrasebook); Phrasebook::apply_to_event + maybe_alert + render_page; Playwright local serve. Harness evidence, not live WordPress. Sandbox apache/mysql57/mailhog left disabled; no daemon start and no live plugin checkout.
+files:
+  01-empty-inert.png (269436 B)
+  02-warn-label-only.png (634263 B)
+  03-deny-and-miss.png (128159 B)
+  04-plugin-override.png (278656 B)
+  05-tripwire-coexist.png (269272 B)
+  EVIDENCE.html
+  EVIDENCE.json
+  PROVENANCE.md

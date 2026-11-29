@@ -1,0 +1,15 @@
+exact_sha=700080519abb5a684debe1d56c601528516d7e38
+short_sha=7000805
+captured_at=2026-11-29T02:47:54.174Z
+method=In-memory PHPUnit bootstrap at force-asserted worktree SHA 7000805 (REPOS/ai-not-519-toolbelt); Toolbelt::observe + render_page; Playwright local serve. Harness evidence, not live WordPress. Sandbox apache/mysql57/mailhog left disabled; no daemon start and no live plugin checkout.
+files:
+  01-no-tool-list.png (136875 B)
+  02-baseline-no-alert.png (157273 B)
+  03-reorder-no-alert.png (109581 B)
+  04-one-new-tool-alert.png (447201 B)
+  05-provider-shapes.png (203763 B)
+  06-stored-names-only.png (146778 B)
+  07-off-byte-identical.png (178112 B)
+  EVIDENCE.html
+  EVIDENCE.json
+  PROVENANCE.md

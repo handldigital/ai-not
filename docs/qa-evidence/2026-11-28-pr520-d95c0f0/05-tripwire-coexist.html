@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PR520 05-tripwire-coexist.png</title>
+<style>
+body{margin:24px;font:16px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;color:#111;background:#fff}
+#aicac-qa-stamp{font:18px/1.3 ui-monospace,Menlo,monospace;background:#111;color:#fff;padding:10px 12px;white-space:pre-wrap}
+dl{display:grid;grid-template-columns:320px 1fr;gap:6px 16px;margin:12px 0}
+dt{font-weight:700}
+section{border:1px solid #ccc;padding:16px;margin:16px 0;max-width:1100px}
+.ui{border:1px solid #ddd;background:#f7f7f7;padding:12px;margin-top:8px}
+.ui.wrap,.ui .wrap{max-width:100%;margin:0;background:#fff;padding:12px;border:1px solid #c3c4c7}
+.ui h1{font-size:22px;font-weight:400;margin:0 0 8px}
+.ui table.widefat{border-collapse:collapse;width:100%;margin:8px 0}
+.ui table.widefat th,.ui table.widefat td{border:1px solid #c3c4c7;padding:6px 8px;text-align:left;vertical-align:top}
+.pass{color:#0a7a28;font-weight:700}
+.fail{color:#b32d2e;font-weight:700}
+pre{white-space:pre-wrap;font:13px/1.4 ui-monospace,Menlo,monospace}
+</style></head><body>
+<p id="aicac-qa-stamp">deployed SHA d95c0f058d667f00065705c0c35e84d712f95695
+PR520 / #514 AICAC-PHRASEBOOK · 05-tripwire-coexist.png
+harness evidence, not live WordPress</p>
+<section><h2>AC5 Tripwire and Phrasebook both fire, one alert each</h2><p class="pass">AC5 pass</p><dl><dt>tripwire matched</dt><dd>yes</dd><dt>phrasebook matched</dt><dd>yes</dd><dt>tripwire match kept</dt><dd>yes</dd><dt>phrasebook match kept</dt><dd>yes</dd><dt>tripwire alerts</dt><dd>1</dd><dt>phrasebook alerts</dt><dd>1</dd><dt>secret in alert or event</dt><dd>absent</dd><dt>readme.txt</dt><dd>untouched</dd></dl><pre>TRIPWIRE
+HandL AI Connector Access Control found a site secret in this plugin&#039;s AI request.
+
+Plugin: Acme (acme/acme.php)
+Tripwire setting: Deny. This check blocks matching requests except in Learn mode.
+Secret types and counts (values are not included in this alert):
+Database password (1)
+
+Review this plugin&#039;s AI request and remove any site secrets. This alert does not include secret values.
+PHRASEBOOK
+HandL AI Connector Access Control found a confidential term in this plugin&#039;s AI request.
+
+Plugin: Acme (acme/acme.php)
+Phrasebook setting: Warn. This check does not block the request. Other rules still apply.
+Labels and counts (the word and the request text are not included):
+Unreleased codename (1)
+
+Review this plugin&#039;s AI request. This alert does not include the word or the request text.</pre></section>
+</body></html>
