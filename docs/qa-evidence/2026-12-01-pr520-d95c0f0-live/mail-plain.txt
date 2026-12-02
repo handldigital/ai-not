@@ -1,0 +1,37 @@
+--handl_aicac_cf1f4ab1cf7441ccecd35d8614236a09
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+HandL AI Connector Access Control
+Site: HandL UTM Grabber - Sandbox
+
+This message is from HandL AI Connector Access Control on your WordPress site.
+
+=== HandL message ===
+HandL AI Connector Access Control found a confidential term in this plugin's AI request.
+
+Plugin: QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)
+Phrasebook setting: Warn. This check does not block the request. Other rules still apply.
+Labels and counts (the word and the request text are not included):
+Launch codename (1)
+
+Review this plugin's AI request. This alert does not include the word or the request text.
+=== End HandL message ===
+
+You received this because alerts or reports are turned on for this site.
+Manage HandL AI Connector Access Control settings:
+https://handl-sandbox/wp-admin/admin.php?page=handl-aicac
+
+--handl_aicac_cf1f4ab1cf7441ccecd35d8614236a09
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html><html><body style="font-family:sans-serif;font-size:14px;line-height:1.45;color:#111;"><p><strong>HandL AI Connector Access Control</strong><br />Site: HandL UTM Grabber - Sandbox</p><p>This message is from HandL AI Connector Access Control on your WordPress site.</p><hr /><div>HandL AI Connector Access Control found a confidential term in this plugin&#039;s AI request.<br>
+<br>
+Plugin: QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)<br>
+Phrasebook setting: Warn. This check does not block the request. Other rules still apply.<br>
+Labels and counts (the word and the request text are not included):<br>
+Launch codename (1)<br>
+<br>
+Review this plugin&#039;s AI request. This alert does not include the word or the request text.</div><hr /><p>You received this because alerts or reports are turned on for this site.</p><p>Manage HandL AI Connector Access Control settings:</p><p><a href="https://handl-sandbox/wp-admin/admin.php?page=handl-aicac">https://handl-sandbox/wp-admin/admin.php?page=handl-aicac</a></p></body></html>
+--handl_aicac_cf1f4ab1cf7441ccecd35d8614236a09--

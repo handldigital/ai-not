@@ -1,0 +1,51 @@
+{
+  "sha": "d95c0f058d667f00065705c0c35e84d712f95695",
+  "ac": {
+    "ac1": {
+      "mailDelta": 0,
+      "option": {
+        "exists": false,
+        "raw": "",
+        "sha": "absent"
+      }
+    },
+    "ac2": {
+      "subject": "[HandL UTM Grabber - Sandbox] Confidential term detected in an AI call by QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)",
+      "hasTerm": false,
+      "hasLabel": true,
+      "hasContext": false,
+      "mailId": "mX3yGBH9gIF5YUGxbCbW3vjL0TN_ECdATADhtUYDnLQ=@mailhog.mamppro"
+    },
+    "ac3": {
+      "denyMails": 1,
+      "missConfidentialExtra": 0,
+      "subjects": [
+        "[HandL UTM Grabber - Sandbox] Confidential term detected in an AI call by QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)"
+      ]
+    },
+    "ac4": {
+      "subjects": [
+        "[HandL UTM Grabber - Sandbox] Confidential term detected in an AI call by QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)"
+      ],
+      "confidential": true
+    },
+    "ac5": {
+      "subjects": [
+        "[HandL UTM Grabber - Sandbox] Confidential term detected in an AI call by QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)",
+        "[HandL UTM Grabber - Sandbox] Site secret detected in an AI call by QA Phrasebook Fixture (qa-phrasebook-fixture/qa-phrasebook-fixture.php)"
+      ],
+      "hasTerm": false,
+      "hasSecret": false,
+      "hasLabel": true,
+      "confidential": true,
+      "siteSecret": true
+    }
+  },
+  "untouched": {
+    "firstCreatedEmptyList": true,
+    "secondIdentical": true,
+    "after2": "{\"mode\":\"warn\",\"terms\":[]}"
+  },
+  "readmeUntouched": true,
+  "verdict": "PASS"
+}
