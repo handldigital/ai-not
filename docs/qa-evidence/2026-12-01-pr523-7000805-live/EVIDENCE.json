@@ -1,0 +1,61 @@
+{
+  "sha": "700080519abb5a684debe1d56c601528516d7e38",
+  "ac": {
+    "ac7": {
+      "identical": true,
+      "beforeOff": {
+        "settings": {
+          "exists": false,
+          "raw": "",
+          "sha": "absent"
+        },
+        "seen": {
+          "exists": false,
+          "raw": "",
+          "sha": "absent"
+        }
+      },
+      "afterOff": {
+        "settings": {
+          "exists": false,
+          "raw": "",
+          "sha": "absent"
+        },
+        "seen": {
+          "exists": false,
+          "raw": "",
+          "sha": "absent"
+        }
+      }
+    },
+    "ac1": {
+      "seenUnchanged": true
+    },
+    "ac2": {
+      "mailTotal": 0,
+      "seen": true
+    },
+    "ac3": {
+      "mailTotal": 0,
+      "seenShaSame": true
+    },
+    "ac4": {
+      "subject": "New tool for qa-toolbelt-fixture/qa-toolbelt-fixture.php: update_order",
+      "hasUpdateOrder": true,
+      "hasSecret": false,
+      "mailId": "LvAvv5b9_xgMlkC5QzgbcsI85oYWznD6YGboKSZN6Ps=@mailhog.mamppro"
+    },
+    "ac5": {
+      "openai": true,
+      "anthropic": true,
+      "gemini": true,
+      "noSecret": true
+    },
+    "ac6": {
+      "noSecret": true,
+      "hasSendEmail": true
+    }
+  },
+  "readmeUntouched": true,
+  "verdict": "PASS"
+}

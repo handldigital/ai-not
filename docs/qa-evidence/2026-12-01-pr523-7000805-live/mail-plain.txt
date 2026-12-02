@@ -1,0 +1,30 @@
+--handl_aicac_c8de623c22c2d23c8824298e678681e2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+HandL AI Connector Access Control
+Site: HandL UTM Grabber - Sandbox
+
+This message is from HandL AI Connector Access Control on your WordPress site.
+
+=== HandL message ===
+Plugin: qa-toolbelt-fixture/qa-toolbelt-fixture.php
+New tool: update_order
+This does not change allow or deny.
+https://handl-sandbox/wp-admin/admin.php?page=handl-aicac-toolbelt
+
+=== End HandL message ===
+
+You received this because alerts or reports are turned on for this site.
+Manage HandL AI Connector Access Control settings:
+https://handl-sandbox/wp-admin/admin.php?page=handl-aicac
+
+--handl_aicac_c8de623c22c2d23c8824298e678681e2
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html><html><body style="font-family:sans-serif;font-size:14px;line-height:1.45;color:#111;"><p><strong>HandL AI Connector Access Control</strong><br />Site: HandL UTM Grabber - Sandbox</p><p>This message is from HandL AI Connector Access Control on your WordPress site.</p><hr /><div>Plugin: qa-toolbelt-fixture/qa-toolbelt-fixture.php<br>
+New tool: update_order<br>
+This does not change allow or deny.<br>
+https://handl-sandbox/wp-admin/admin.php?page=handl-aicac-toolbelt</div><hr /><p>You received this because alerts or reports are turned on for this site.</p><p>Manage HandL AI Connector Access Control settings:</p><p><a href="https://handl-sandbox/wp-admin/admin.php?page=handl-aicac">https://handl-sandbox/wp-admin/admin.php?page=handl-aicac</a></p></body></html>
+--handl_aicac_c8de623c22c2d23c8824298e678681e2--
