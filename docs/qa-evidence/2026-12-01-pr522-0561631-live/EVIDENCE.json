@@ -1,0 +1,22 @@
+{
+  "pr": 522,
+  "issue": 517,
+  "name": "AICAC-PROMPTER",
+  "exact_sha": "0561631f429301c8b18edc9f76343ba6832895f3",
+  "captured_at": "2026-12-02T03:23:00Z",
+  "method": "Live wp-admin on handl-sandbox at deployed SHA 0561631. Fixture plugin fired short-circuited api.openai.com requests after http_request_args. wp_mail forced to MailHog because the stored mailer is SendGrid. Fixture and mail redirect removed after capture.",
+  "verdict": "pass",
+  "marker_in_options": false,
+  "marker_in_mail": false,
+  "shots": [
+    "01-off-no-record.png",
+    "02-off-untouched-save.png",
+    "03-baseline-no-alert.png",
+    "04-whitespace-no-change.png",
+    "05-changed-one-alert.png",
+    "06-mailhog-inbox.png",
+    "07-mail-body-no-instruction.png",
+    "08-none-counts-as-change.png",
+    "09-version-coincidence.png"
+  ]
+}

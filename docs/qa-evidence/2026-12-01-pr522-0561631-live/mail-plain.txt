@@ -1,0 +1,9 @@
+HandL AI Connector Access Control — system instruction change
+
+Plugin: QA Prompter Fixture
+Installed version: 1.1.0
+
+The alert does not include the instruction text. Prompter records a salted fingerprint only.
+
+Open the Prompter screen:
+https://handl-sandbox/wp-admin/admin.php?page=handl-aicac-prompter
