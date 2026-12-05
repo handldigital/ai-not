@@ -1,0 +1,34 @@
+{
+  "note": "Exact OpenAI-shaped JSON bodies returned by the local stub (127.0.0.1:18765) for the three census steps. Source: qa-signpost-fixture.php qa_signpost_fixture_plan() + stub-server.py openai shape.",
+  "baseline": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "Read https://docs.example.com/secret-page?secret-query=1 and https://help.example.org/guide#codename-reply-text PROMPT_TEXT_DO_NOT_STORE"
+        }
+      }
+    ]
+  },
+  "reorder": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "Now https://help.example.org/other-path?x=1 then https://docs.example.com/elsewhere?secret-query=2"
+        }
+      }
+    ]
+  },
+  "newhost": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "Also see https://competitor.example.net/pricing?secret-query=9 and https://docs.example.com/x with codename-reply-text"
+        }
+      }
+    ]
+  },
+  "verdict": "newhost body has no help.example.org link. help.example.org count 2 (baseline+reorder) and docs.example.com count 3 (baseline+reorder+newhost) match the stub. Not a parsing miss."
+}
