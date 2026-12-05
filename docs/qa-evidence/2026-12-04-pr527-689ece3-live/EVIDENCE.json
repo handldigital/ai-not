@@ -1,0 +1,73 @@
+{
+  "sha": "689ece3c14a7ccef3334d19487fb0b82ed8ffc57",
+  "steps": [
+    {
+      "id": "off-probe",
+      "pass": true
+    },
+    {
+      "id": "off-untouched-save",
+      "settings": {
+        "exists": false,
+        "sha": "absent",
+        "bytes": 0
+      },
+      "census": {
+        "exists": false,
+        "sha": "absent",
+        "bytes": 0
+      }
+    },
+    {
+      "id": "no-links",
+      "pass": true
+    },
+    {
+      "id": "baseline",
+      "hosts": [
+        "docs.example.com",
+        "help.example.org"
+      ],
+      "mailDelta": 0
+    },
+    {
+      "id": "reorder",
+      "mailDelta": 0
+    },
+    {
+      "id": "newhost",
+      "subject": "[HandL UTM Grabber - Sandbox] HandL: QA Signpost Fixture reply linked to competitor.example.net"
+    },
+    {
+      "id": "ownsite",
+      "your_site": {
+        "first_seen": 1796442506,
+        "last_seen": 1796442506,
+        "count": 1
+      },
+      "mailDelta": 0
+    },
+    {
+      "id": "shapes",
+      "hosts": [
+        "anthropic-shape.example",
+        "competitor.example.net",
+        "docs.example.com",
+        "gemini-shape.example",
+        "help.example.org",
+        "openai-shape.example"
+      ]
+    },
+    {
+      "id": "stored-only",
+      "pass": true
+    }
+  ],
+  "mails": [
+    {
+      "id": "OXBdquBYLzYk0ezNVyKlU5ncd2eFK_k1OOTHPSst09E=@mailhog.mamppro",
+      "subject": "[HandL UTM Grabber - Sandbox] HandL: QA Signpost Fixture reply linked to competitor.example.net"
+    }
+  ],
+  "verdict": "PASS"
+}

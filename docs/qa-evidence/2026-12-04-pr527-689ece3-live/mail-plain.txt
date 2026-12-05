@@ -1,0 +1,34 @@
+Subject: [HandL UTM Grabber - Sandbox] HandL: QA Signpost Fixture reply linked to competitor.example.net
+
+--handl_aicac_428023105de1c997b3cec131eedf0a48
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+HandL AI Connector Access Control
+Site: HandL UTM Grabber - Sandbox
+
+This message is from HandL AI Connector Access Control on your WordPress site.
+
+=== HandL message ===
+HandL AI Connector Access Control — new website in an AI reply
+
+QA Signpost Fixture linked to competitor.example.net.
+This alert names the plugin and the website only.
+The reply was not changed.
+=== End HandL message ===
+
+You received this because alerts or reports are turned on for this site.
+Manage HandL AI Connector Access Control settings:
+https://handl-sandbox/wp-admin/admin.php?page=handl-aicac
+
+--handl_aicac_428023105de1c997b3cec131eedf0a48
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html><html><body style="font-family:sans-serif;font-size:14px;line-height:1.45;color:#111;"><p><strong>HandL AI Connector Access Control</strong><br />Site: HandL UTM Grabber - Sandbox</p><p>This message is from HandL AI Connector Access Control on your WordPress site.</p><hr /><div>HandL AI Connector Access Control — new website in an AI reply<br>
+<br>
+QA Signpost Fixture linked to competitor.example.net.<br>
+This alert names the plugin and the website only.<br>
+The reply was not changed.</div><hr /><p>You received this because alerts or reports are turned on for this site.</p><p>Manage HandL AI Connector Access Control settings:</p><p><a href="https://handl-sandbox/wp-admin/admin.php?page=handl-aicac">https://handl-sandbox/wp-admin/admin.php?page=handl-aicac</a></p></body></html>
+--handl_aicac_428023105de1c997b3cec131eedf0a48--
+
