@@ -7,16 +7,7 @@
     },
     {
       "id": "off-untouched-save",
-      "settings": {
-        "exists": false,
-        "sha": "absent",
-        "bytes": 0
-      },
-      "census": {
-        "exists": false,
-        "sha": "absent",
-        "bytes": 0
-      }
+      "pass": true
     },
     {
       "id": "no-links",
@@ -28,11 +19,18 @@
         "docs.example.com",
         "help.example.org"
       ],
-      "mailDelta": 0
+      "mailDelta": 0,
+      "wiring": "real-wp-http"
     },
     {
       "id": "reorder",
       "mailDelta": 0
+    },
+    {
+      "id": "wiring-real-http",
+      "before": 0,
+      "after": 1,
+      "delta": 1
     },
     {
       "id": "newhost",
@@ -41,8 +39,8 @@
     {
       "id": "ownsite",
       "your_site": {
-        "first_seen": 1796442506,
-        "last_seen": 1796442506,
+        "first_seen": 1796444189,
+        "last_seen": 1796444189,
         "count": 1
       },
       "mailDelta": 0
@@ -65,9 +63,10 @@
   ],
   "mails": [
     {
-      "id": "OXBdquBYLzYk0ezNVyKlU5ncd2eFK_k1OOTHPSst09E=@mailhog.mamppro",
+      "id": "K3IU21Jg0Jh-KIeAcPeAuzYTv_Gbq5a1Bp7Ho2F7zYo=@mailhog.mamppro",
       "subject": "[HandL UTM Grabber - Sandbox] HandL: QA Signpost Fixture reply linked to competitor.example.net"
     }
   ],
+  "method": "real-wp-http-curl-resolve",
   "verdict": "PASS"
 }

@@ -1,6 +1,6 @@
 Subject: [HandL UTM Grabber - Sandbox] HandL: QA Signpost Fixture reply linked to competitor.example.net
 
---handl_aicac_428023105de1c997b3cec131eedf0a48
+--handl_aicac_8272bd415842d5035838ca6e5cb4ad86
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -21,7 +21,7 @@ You received this because alerts or reports are turned on for this site.
 Manage HandL AI Connector Access Control settings:
 https://handl-sandbox/wp-admin/admin.php?page=handl-aicac
 
---handl_aicac_428023105de1c997b3cec131eedf0a48
+--handl_aicac_8272bd415842d5035838ca6e5cb4ad86
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -30,5 +30,5 @@ Content-Transfer-Encoding: 8bit
 QA Signpost Fixture linked to competitor.example.net.<br>
 This alert names the plugin and the website only.<br>
 The reply was not changed.</div><hr /><p>You received this because alerts or reports are turned on for this site.</p><p>Manage HandL AI Connector Access Control settings:</p><p><a href="https://handl-sandbox/wp-admin/admin.php?page=handl-aicac">https://handl-sandbox/wp-admin/admin.php?page=handl-aicac</a></p></body></html>
---handl_aicac_428023105de1c997b3cec131eedf0a48--
+--handl_aicac_8272bd415842d5035838ca6e5cb4ad86--
 
