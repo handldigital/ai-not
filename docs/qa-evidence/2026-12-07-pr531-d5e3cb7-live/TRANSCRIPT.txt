@@ -1,0 +1,63 @@
+PR531 live cross-test @ d5e3cb738bd64e9536b0866a1556e69e80126a13
+Site: https://handl-sandbox/
+When: 2026-12-07 22:35-22:37 America/Chicago
+Method: wp db export, then wp eval with WP_UNINSTALL_PLUGIN including this head's uninstall.php. No wp-admin delete.
+
+policy_md5_before=87fb5b20d854df8ea997dd7b6659f1b9
+
+AC6 deactivate (before purge)
+ac6_meta_before=7
+siem_sha=7bdd53cae53637f47d0c7962ecb41a4cf5c547d71e81adf8f9d05f62eea6ca54
+ac6_meta_after_deactivate=7
+siem_sha_after=7bdd53cae53637f47d0c7962ecb41a4cf5c547d71e81adf8f9d05f62eea6ca54
+plugin reactivated=yes
+
+Seeded on user 1 before purge
+handl_aicac_aup_ack
+handl_aicac_demo_banner_dismissed
+handl_aicac_tamper_gap_dismissed
+handl_aicac_user_quota_limit
+handl_aicac_user_quota_usage
+handl_aicac_welcome_back_last_seen
+handl_aicac_whats_new_dismissed
+editor gained view_site_health_checks
+administrator already had handl_aicac_view
+handl_aicac_site_health_grants option: absent
+uninstall policy set to purge
+
+Filesystem before uninstall
+SEEDED_META 12
+SIEM_IS_LINK yes
+CANARY_BEFORE DO_NOT_DELETE_QA531
+NEIGHBOR_BEFORE neighbor-keep
+GUARD_BEFORE present
+uploads/handl-aicac created empty for the run
+uploads/qa-531-neighbor-keep.txt placed beside the SIEM folder
+
+uninstall_included
+
+AFTER UNINSTALL
+META 0
+administrator view=no health=no
+editor view=no health=yes
+SIEM_EXISTS no
+AICAC_DIR_EXISTS no
+CANARY_AFTER DO_NOT_DELETE_QA531
+NEIGHBOR_AFTER neighbor-keep
+GUARD_AFTER absent
+PLUGIN_STILL_ACTIVE yes
+
+Notes
+- administrator health=no matches the pre-test role scan: no role held view_site_health_checks before the seed. editor was given that cap and kept it. No grants option existed.
+- GUARD_AFTER absent is the uninstall stub removal. The file was copied back after the checks.
+- Real SIEM log was moved aside, then moved back. Symlink target was not emptied.
+
+AFTER wp db import
+policy_md5_after=87fb5b20d854df8ea997dd7b6659f1b9
+POLICY_HASH_MATCH yes
+PLUGIN_DIR 0b2e12a
+welcome-back line present: add_action( 'admin_init', array( self::class, 'maybe_track_last_seen' ), 5, 0 );
+ACTIVE_AFTER_IMPORT yes
+SIEM_RESTORED yes
+GUARD_RESTORED yes
+neighbor fixture and empty handl-aicac dir removed after the proof
