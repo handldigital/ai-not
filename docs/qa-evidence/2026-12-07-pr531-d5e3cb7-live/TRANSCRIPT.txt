@@ -61,3 +61,45 @@ ACTIVE_AFTER_IMPORT yes
 SIEM_RESTORED yes
 GUARD_RESTORED yes
 neighbor fixture and empty handl-aicac dir removed after the proof
+
+Real-folder pass (ordinary case)
+When: 2026-12-07 22:46-22:48 America/Chicago
+Same head: d5e3cb738bd64e9536b0866a1556e69e80126a13
+Same method: wp db export, then wp eval with WP_UNINSTALL_PLUGIN including this head's uninstall.php, then wp db import. No wp-admin delete. Live checkout not switched.
+This pass only. AC1-AC3, AC5, AC6, and the symlink case were not re-run.
+
+Filesystem before uninstall
+SIEM_IS_LINK no
+SIEM is a real directory, not a symlink
+LOG qa-real-folder.log = QA531_REAL_LOG
+NESTED nested/inside.txt = QA531_NESTED_FILE
+NEIGHBOR uploads/qa-531-real-neighbor-keep.txt = QA531_NEIGHBOR_KEEP
+GUARD_BEFORE present
+uninstall policy set to purge for the run (missing option means keep)
+Real SIEM log moved aside before the run, then moved back. sha256 7bdd53cae53637f47d0c7962ecb41a4cf5c547d71e81adf8f9d05f62eea6ca54
+
+uninstall_included
+
+AFTER UNINSTALL
+SIEM_EXISTS no
+LOG_AFTER absent
+NESTED_AFTER absent
+NEIGHBOR_AFTER QA531_NEIGHBOR_KEEP
+GUARD_AFTER absent
+PLUGIN_STILL_ACTIVE yes
+
+AFTER wp db import
+policy option: handl_aicac_policy
+policy_md5 method: MD5 of wp_options.option_value
+policy_md5_before=c14c66df11aded7f60caea06d5dc941e
+policy_md5_after=c14c66df11aded7f60caea06d5dc941e
+POLICY_HASH_MATCH yes
+PLUGIN_DIR 0b2e12a
+welcome-back line present: add_action( 'admin_init', array( self::class, 'maybe_track_last_seen' ), 5, 0 );
+ACTIVE_AFTER_IMPORT yes
+SIEM_RESTORED yes
+GUARD_RESTORED yes
+neighbor fixture removed after the proof
+
+Note
+The first pass hash (87fb5b20d854df8ea997dd7b6659f1b9) is not the stored-value MD5 of the option as it stood for this pass. This pass matches before-export to after-import of the stored option_value.
