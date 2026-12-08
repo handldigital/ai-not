@@ -53,7 +53,14 @@ final class UninstallResidueTest extends TestCase {
 	}
 
 	private function rmtree( string $dir ): void {
-		if ( '' === $dir || ! is_dir( $dir ) ) {
+		if ( '' === $dir ) {
+			return;
+		}
+		if ( is_link( $dir ) ) {
+			unlink( $dir );
+			return;
+		}
+		if ( ! is_dir( $dir ) ) {
 			return;
 		}
 		foreach ( scandir( $dir ) ?: array() as $f ) {
@@ -61,7 +68,9 @@ final class UninstallResidueTest extends TestCase {
 				continue;
 			}
 			$path = $dir . '/' . $f;
-			if ( is_dir( $path ) ) {
+			if ( is_link( $path ) ) {
+				unlink( $path );
+			} elseif ( is_dir( $path ) ) {
 				$this->rmtree( $path );
 			} else {
 				unlink( $path );
@@ -221,6 +230,27 @@ final class UninstallResidueTest extends TestCase {
 		$this->assertTrue( is_dir( $outside ) );
 		$this->assertTrue( is_file( $outside . '/must-survive.txt' ) );
 		$this->assertSame( "keep\n", (string) file_get_contents( $outside . '/must-survive.txt' ) );
+	}
+
+	public function test_purge_unlinks_siem_root_symlink_without_emptying_target(): void {
+		$siem = $this->uploads . '/handl-aicac-siem';
+		$this->rmtree( $siem );
+
+		$volume = $this->uploads . '/siem-volume-target';
+		mkdir( $volume, 0755, true );
+		file_put_contents( $volume . '/activity.log', "remote\n" );
+		$this->assertTrue( symlink( $volume, $siem ), 'SIEM folder is itself a symlink' );
+		$this->assertTrue( is_link( $siem ) );
+		$this->assertTrue( is_dir( $siem ) );
+
+		update_option( 'handl_aicac_uninstall_policy', 'purge', false );
+		\handl_aicac_run_uninstall();
+
+		$this->assertFalse( is_link( $siem ) );
+		$this->assertFalse( file_exists( $siem ) );
+		$this->assertTrue( is_dir( $volume ) );
+		$this->assertTrue( is_file( $volume . '/activity.log' ) );
+		$this->assertSame( "remote\n", (string) file_get_contents( $volume . '/activity.log' ) );
 	}
 
 	public function test_purge_leaves_nonempty_handl_aicac_folder(): void {

@@ -366,6 +366,13 @@ function handl_aicac_uninstall_remove_legal_holds(): void {
  * Recursively delete a directory tree (uninstall cleanup only).
  */
 function handl_aicac_uninstall_rm_rf( string $dir ): void {
+	// Root itself may be a symlink (hosts remount log folders onto another volume).
+	// Unlink the link only — never recurse into the target.
+	if ( is_link( $dir ) ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- uninstall cleanup.
+		@unlink( $dir );
+		return;
+	}
 	if ( ! is_dir( $dir ) ) {
 		return;
 	}
