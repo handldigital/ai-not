@@ -206,6 +206,23 @@ final class UninstallResidueTest extends TestCase {
 		$this->assertSame( "ok\n", (string) file_get_contents( $this->uploads . '/neighbor-keep/stay.txt' ) );
 	}
 
+	public function test_purge_unlinks_siem_symlink_without_deleting_target(): void {
+		$outside = $this->uploads . '/outside-siem-target';
+		mkdir( $outside, 0755, true );
+		file_put_contents( $outside . '/must-survive.txt', "keep\n" );
+		$link = $this->uploads . '/handl-aicac-siem/outside-link';
+		$this->assertTrue( symlink( $outside, $link ), 'symlink into SIEM folder' );
+
+		update_option( 'handl_aicac_uninstall_policy', 'purge', false );
+		\handl_aicac_run_uninstall();
+
+		$this->assertFalse( is_dir( $this->uploads . '/handl-aicac-siem' ) );
+		$this->assertFalse( is_link( $link ) );
+		$this->assertTrue( is_dir( $outside ) );
+		$this->assertTrue( is_file( $outside . '/must-survive.txt' ) );
+		$this->assertSame( "keep\n", (string) file_get_contents( $outside . '/must-survive.txt' ) );
+	}
+
 	public function test_purge_leaves_nonempty_handl_aicac_folder(): void {
 		file_put_contents( $this->uploads . '/handl-aicac/custom-keep.txt', "mine\n" );
 		update_option( 'handl_aicac_uninstall_policy', 'purge', false );

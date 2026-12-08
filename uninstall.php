@@ -378,6 +378,12 @@ function handl_aicac_uninstall_rm_rf( string $dir ): void {
 			continue;
 		}
 		$path = $dir . '/' . $item;
+		// Never follow directory symlinks into neighbor trees — unlink the link only.
+		if ( is_link( $path ) ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- uninstall cleanup.
+			@unlink( $path );
+			continue;
+		}
 		if ( is_dir( $path ) ) {
 			handl_aicac_uninstall_rm_rf( $path );
 			continue;
