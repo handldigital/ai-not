@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "noncePresent": true,
+  "text": "{\"success\":true,\"data\":{\"activate\":\"plugin\",\"slug\":\"handl-ai-connector-access-control\",\"pluginName\":\"HandL AI Connector Access Control\",\"plugin\":\"handl-ai-connector-access-control\\/handl-ai-connector-access-control.php\"}}",
+  "json": {
+    "success": true,
+    "data": {
+      "activate": "plugin",
+      "slug": "handl-ai-connector-access-control",
+      "pluginName": "HandL AI Connector Access Control",
+      "plugin": "handl-ai-connector-access-control/handl-ai-connector-access-control.php"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "sha": "cd3cffa4c42af443992fcc53e470b0d3ee54b676",
+  "when": "2026-12-14T05:22:08.427Z",
+  "steps": [
+    {
+      "id": "ajax-activate-plugin",
+      "status": 200,
+      "noncePresent": true,
+      "text": "{\"success\":true,\"data\":{\"activate\":\"plugin\",\"slug\":\"handl-ai-connector-access-control\",\"pluginName\":\"HandL AI Connector Access Control\",\"plugin\":\"handl-ai-connector-access-control\\/handl-ai-connector-access-control.php\"}}",
+      "json": {
+        "success": true,
+        "data": {
+          "activate": "plugin",
+          "slug": "handl-ai-connector-access-control",
+          "pluginName": "HandL AI Connector Access Control",
+          "plugin": "handl-ai-connector-access-control/handl-ai-connector-access-control.php"
+        }
+      },
+      "flag": "{\"user\":20,\"at\":1797225750}",
+      "armed": true
+    },
+    {
+      "shot": "01-add-new-activate-ajax.png",
+      "label": "Add New AJAX activate-plugin. No redirect in AJAX. Flag armed.",
+      "url": "https://handl-sandbox/wp-admin/network/plugin-install.php"
+    },
+    {
+      "id": "next-admin-after-ajax",
+      "url": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1",
+      "landedWizard": true
+    },
+    {
+      "shot": "02-next-click-wizard.png",
+      "label": "Next admin page after Add New Activate lands in the wizard.",
+      "url": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1"
+    },
+    {
+      "id": "flag-after-redirect",
+      "flag": "(absent)"
+    },
+    {
+      "id": "reload-no-second-redirect",
+      "url": "https://handl-sandbox/wp-admin/index.php",
+      "ok": true
+    },
+    {
+      "id": "plugins-row-links",
+      "links": [
+        {
+          "text": "Settings",
+          "href": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1"
+        },
+        {
+          "text": "Deactivate",
+          "href": "https://handl-sandbox/wp-admin/plugins.php?action=deactivate&plugin=handl-ai-connector-access-control%2Fhandl-ai-connector-access-control.php&plugin_status=all&paged=1&s&_wpnonce=9f3b727fe2"
+        },
+        {
+          "text": "Check this plugin",
+          "href": "https://handl-sandbox/wp-admin/tools.php?page=plugin-check&plugin=handl-ai-connector-access-control/handl-ai-connector-access-control.php"
+        }
+      ]
+    },
+    {
+      "shot": "03-plugins-row-settings.png",
+      "label": "Plugins row Settings link present.",
+      "url": "https://handl-sandbox/wp-admin/plugins.php"
+    },
+    {
+      "id": "settings-click",
+      "url": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1"
+    },
+    {
+      "shot": "04-settings-opens-wizard.png",
+      "label": "Settings link opens the wizard while setup unfinished.",
+      "url": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1"
+    },
+    {
+      "id": "bulk-activate",
+      "url": "https://handl-sandbox/wp-admin/options-general.php?page=akismet-key-config&view=start",
+      "flag": "(absent)",
+      "ok": true
+    },
+    {
+      "shot": "05-bulk-activate-no-redirect.png",
+      "label": "Bulk activate: stayed on Plugins, no front-door flag.",
+      "url": "https://handl-sandbox/wp-admin/options-general.php?page=akismet-key-config&view=start"
+    },
+    {
+      "id": "wp-cli-activate",
+      "flag": "(absent)",
+      "ok": true
+    },
+    {
+      "id": "wp-cli-next-admin",
+      "url": "https://handl-sandbox/wp-admin/index.php",
+      "ok": true
+    },
+    {
+      "shot": "06-wp-cli-activate-no-jump.png",
+      "label": "After wp plugin activate, next admin page does not jump.",
+      "url": "https://handl-sandbox/wp-admin/index.php"
+    },
+    {
+      "id": "reactivate-configured",
+      "url": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac",
+      "dashboard": true,
+      "policyBeforeMd5": "bb996ae5eebf1a51a071a983df63f2c7",
+      "policyAfterMd5": "6fec6ac1802c861f4d0887fec79c06ad",
+      "policyMatch": true
+    },
+    {
+      "shot": "07-reactivate-dashboard.png",
+      "label": "Configured site reactivation lands on Dashboard, not wizard.",
+      "url": "https://handl-sandbox/wp-admin/admin.php?page=handl-aicac"
+    }
+  ],
+  "verdicts": {
+    "ajaxArmed": true,
+    "landedWizard": true,
+    "flagCleared": true,
+    "settingsLink": true,
+    "bulkNoRedirect": true,
+    "cliNoFlag": true,
+    "policyMatch": true,
+    "dashboardOnConfigured": true
+  },
+  "pass": true
+}
