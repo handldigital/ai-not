@@ -1,0 +1,180 @@
+Skip to main content
+Skip to toolbar
+Dashboard
+Home
+Updates
+Posts
+All Posts
+Add Post
+Categories
+Tags
+Media
+Library
+Add Media File
+Pages
+All Pages
+Add Page
+Comments
+Appearance
+Themes
+Add Theme
+Editor
+Fonts
+Plugins
+Installed Plugins
+Add Plugin
+Users
+All Users
+Add User
+Profile
+Tools
+Available Tools
+Import
+Export
+Site Health
+Export Personal Data
+Erase Personal Data
+Theme File Editor
+Plugin File Editor
+Settings
+General
+Connectors
+Writing
+Reading
+Discussion
+Media
+Permalinks
+Privacy
+AI Access Control
+Dashboard
+Rules
+Protections
+Activity
+Insights
+Policy Tools
+Alerts & Settings
+Collapse Menu
+About WordPress
+My WordPress Website
+⌘K
+Open command palette
+0
+0 Comments in moderation
+New
+admin
+HandL AI Access
+
+See which AI activity these rules control, what may be driving estimated spend, and block a plugin with one click. The default is Allow. Adds prompt-level controls beyond Connector Approvals, including a capability-family matrix, tool-arming denial, shadow-AI detection, and spend/alerting.
+
+Webhook delivery log
+
+Shows the last 20 webhook delivery attempts from this site. HandL retries once after a server error or timeout. If the retry also fails, HandL emails the blocked-call alert recipient, or the site admin if none is saved. Failure emails are limited to one every 15 minutes.
+
+No webhook delivery attempts recorded yet.
+
+Recent calls
+All | Allow | Deny | Outside AI Client
+Filter by operation
+All operations
+(unknown)
+Filter by provider
+All providers
+anthropic
+openai
+Filter by model
+All models
+claude-3-haiku
+gpt-4o-mini
+Filter by plugin
+All plugins
+sample-chat-widget/sample-chat-widget.php
+sample-seo-writer/sample-seo-writer.php
+
+
+Report window
+Last 7 days
+Last 24 hours
+Last 30 days
+All saved activity
+  Opens a printable report in your browser. Use Print → Save as PDF. Nothing is uploaded.
+ Downloads all saved activity matching your current filters, not just the rows shown here.
+Rows per page
+25 per page
+50 per page
+100 per page
+9 items
+
+
+
+Showing 9 of 9 entries, newest first. The log currently keeps 9 of 200 entries (entry limit; no time limit).
+
+Time	Decision	Operation / AI type	Provider	Model	Input tokens	Output tokens	Estimated $	Plugin	Prompt	User	Request URL	Actions
+2026-12-14 05:04:47	DENY	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-14 05:04:46	DENY	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-14 05:04:45	DENY	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-14 05:04:44	DENY	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-14 05:04:43	DENY	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-14 05:04:42	DENY	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-14 04:06:12	OBSERVE	—	anthropic	claude-3-haiku	400	80	<$0.01
+estimate using default rates	sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-12 05:06:12	ALLOW	—	openai	gpt-4o-mini	800	200	<$0.01
+estimate using default rates	sample-seo-writer/sample-seo-writer.php
+sample-seo-writer/sample-seo-writer.php	
+View preview
+	—	—	
+Create rule from this call
+
+2026-12-06 05:06:12	ALLOW	—	openai	gpt-4o-mini	1,200	400	<$0.01
+estimate using default rates	sample-seo-writer/sample-seo-writer.php
+sample-seo-writer/sample-seo-writer.php	
+View preview
+	—	—	
+Create rule from this call
+9 items
+
+
+
+Thank you for creating with WordPress.
+
+Version 7.2

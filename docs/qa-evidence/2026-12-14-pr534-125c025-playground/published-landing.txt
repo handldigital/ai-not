@@ -1,0 +1,154 @@
+Skip to main content
+Skip to toolbar
+Dashboard
+Home
+Updates
+Posts
+All Posts
+Add Post
+Categories
+Tags
+Media
+Library
+Add Media File
+Pages
+All Pages
+Add Page
+Comments
+Appearance
+Themes
+Add Theme
+Editor
+Fonts
+Plugins
+Installed Plugins
+Add Plugin
+Users
+All Users
+Add User
+Profile
+Tools
+Available Tools
+Import
+Export
+Site Health
+Export Personal Data
+Erase Personal Data
+Theme File Editor
+Plugin File Editor
+Settings
+General
+Connectors
+Writing
+Reading
+Discussion
+Media
+Permalinks
+Privacy
+AI Access Control
+Dashboard
+Rules
+Protections
+Activity
+Insights
+Policy Tools
+Alerts & Settings
+Collapse Menu
+About WordPress
+My WordPress Website
+⌘K
+Open command palette
+0
+0 Comments in moderation
+New
+admin
+HandL AI Access
+
+See which AI activity these rules control, what may be driving estimated spend, and block a plugin with one click. The default is Allow. Adds prompt-level controls beyond Connector Approvals, including a capability-family matrix, tool-arming denial, shadow-AI detection, and spend/alerting.
+
+Or start from a policy preset
+
+Getting started
+
+Items are marked done automatically as you finish them. The list hides when everything is done and returns if a completed item changes. If you hide it yourself, it stays hidden.
+
+Needs setup: Review plugins that used AI — 2 plugins still need an Allow or Deny rule. Open this setting
+Needs setup: Choose a starter policy pack — Apply Strict, Balanced, or Observe-first in Policy Tools. Open this setting
+Needs setup: Save an alert email — Save an alert email in Alerts & Settings. Open this setting
+Needs setup: Try the policy tester — Run Test this policy in Policy Tools. Open this setting
+Needs setup: Turn on the weekly digest — Turn on the weekly governance digest in Alerts & Settings. Open this setting
+
+Beyond Connector Approvals
+
+Connector Approvals in the WordPress AI plugin controls which plugins and themes can use configured AI connector credentials. HandL AI Connector Access Control governs AI Client prompts with per-plugin rules, a capability-family matrix for Text, Image, Speech, TTS, and Video, tool-arming denial, shadow-AI detection for direct connections outside the AI Client, and estimated spend/alerting.
+
+Both can run together because they govern different layers.
+
+Possible embedded AI API keys
+
+Checks active plugin files and saved settings for possible AI API keys. The scan is read-only, stores only the last 4 characters, and never sends findings off-site.
+
+No scan has run yet. Scan active plugins for possible AI API keys.
+
+Governance setup
+
+Setup score: 15 / 100
+
+A weighted checklist based on five settings and saved Activity. It measures setup completeness only, not security, safety, or how much AI activity is covered.
+
+Needs setup: Explicit rules for AI-active plugins — 0 of 2 AI-active plugins have an Allow or Deny rule. Review setting
+Needs setup: Alert email saved — Save an alert email on the Activity tab. Review setting
+Needs setup: Estimated budgets where spend is recorded — 0 of 2 plugins with recorded estimated spend have a monthly budget. Review setting
+Complete: Provider or model change alerts enabled — New-provider change alerts are on (default).
+Needs setup: Finite Activity keep period selected — Choose how long to keep Activity instead of keeping it forever. Review setting
+AI coverage
+
+All known AI activity in this log is using the AI Client
+
+Last 200 log entries, covering 1 week
+
+Known AI activity: 9 calls
+Through the AI Client: 9 (identified: 9; unknown: 0)
+Outside the AI Client: 0 (observed, not controlled)
+
+One log entry can represent many calls from the same plugin.
+
+Not counted: calls stopped before this plugin runs, direct cURL requests, and external workers that do not use WordPress HTTP or the AI Client.
+
+Safety and control
+
+Default: Allow · Learn mode off (rules enforced)
+
+6 blocked calls in this log window.
+
+Alert delivery
+
+Shows whether recent email sends were accepted and whether webhook requests succeeded. Send a test using your saved settings.
+
+Alert email. No send attempts recorded yet.
+
+Estimated spend
+
+$0.01 estimate using default rates
+
+Estimated month-end: $0.03 Based on $0.01 so far across 14 of 31 days. Estimate only, not a bill.
+
+Plugin	Estimated $	Calls
+sample-seo-writer/sample-seo-writer.php	$0.01	2
+sample-chat-widget/sample-chat-widget.php	$0.00	7
+Block a plugin
+
+These are the top AI Client callers that the plugin could identify in this log. Block one with a click. You can undo the change from the success notice.
+
+Plugin	Calls	Rule	Actions
+sample-chat-widget/sample-chat-widget.php
+sample-chat-widget/sample-chat-widget.php	7	Default	
+Create rule for this plugin
+
+sample-seo-writer/sample-seo-writer.php
+sample-seo-writer/sample-seo-writer.php	2	Default	
+Create rule for this plugin
+
+Thank you for creating with WordPress.
+
+Version 7.2

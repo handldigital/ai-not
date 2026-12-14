@@ -1,0 +1,193 @@
+Skip to main content
+Skip to toolbar
+Dashboard
+Home
+Updates
+Posts
+All Posts
+Add Post
+Categories
+Tags
+Media
+Library
+Add Media File
+Pages
+All Pages
+Add Page
+Comments
+Appearance
+Themes
+Add Theme
+Editor
+Fonts
+Plugins
+Installed Plugins
+Add Plugin
+Users
+All Users
+Add User
+Profile
+Tools
+Available Tools
+Import
+Export
+Site Health
+Export Personal Data
+Erase Personal Data
+Theme File Editor
+Plugin File Editor
+Settings
+General
+Connectors
+Writing
+Reading
+Discussion
+Media
+Permalinks
+Privacy
+AI Access Control
+Dashboard
+Rules
+Protections
+Activity
+Insights
+Policy Tools
+Alerts & Settings
+More tools
+Collapse Menu
+About WordPress
+My WordPress Website
+⌘K
+Open command palette
+0
+0 Comments in moderation
+New
+AI Access · 0 blocked today
+admin
+HandL AI Access
+
+Showing sample data
+
+Activity
+
+Review AI calls and the rules applied to them.
+
+Find a setting
+Recent calls
+All | Allow | Deny | Outside AI Client
+Filter by operation
+All operations
+(unknown)
+Filter by provider
+All providers
+anthropic
+openai
+Filter by model
+All models
+claude-3-haiku
+gpt-4o-mini
+Filter by plugin
+All plugins
+demo-chat-widget/demo-chat-widget.php
+demo-seo-writer/demo-seo-writer.php
+Filter by decision source
+All explanations
+Explicit rule
+Role
+Rate cap
+Budget
+Freeze
+Emergency stop
+Newcomer hold
+Quiet hours
+Temporary Allow
+Site default
+No explanation recorded
+
+
+Report window
+Last 7 days
+Last 24 hours
+Last 30 days
+All saved activity
+Opens a printable report in your browser. Use Print → Save as PDF. Nothing is uploaded.
+Downloads all saved activity matching your current filters, not just the rows shown here.
+Rows per page
+25 per page
+50 per page
+100 per page
+9 items
+
+
+
+Showing 9 of 9 entries, newest first. The log currently keeps 9 of 200 entries (entry limit; no time limit).
+
+Time	Decision	Operation / AI type	Provider	Model	Input tokens	Output tokens	Estimated $	Plugin	Prompt	User	Request URL	Actions
+2026-12-14 05:06:11	DENY
+Why?
+1 blocked attempt	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-14 05:06:10	DENY
+Why?
+	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-14 05:06:09	DENY
+Why?
+	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-14 05:06:08	DENY
+Why?
+	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-14 05:06:07	DENY
+Why?
+	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-14 05:06:06	DENY
+Why?
+	—	openai	gpt-4o-mini	50	0	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-14 04:07:36	OBSERVE	—	anthropic	claude-3-haiku	400	80	<$0.01
+estimate using default rates	demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	—	—	—	
+Create rule from this call
+
+2026-12-12 05:07:36	ALLOW
+Why?
+	—	openai	gpt-4o-mini	800	200	<$0.01
+estimate using default rates	demo-seo-writer/demo-seo-writer.php
+demo-seo-writer/demo-seo-writer.php	—	—	—	
+Create rule from this call
+
+2026-12-06 05:07:36	ALLOW
+Why?
+	—	openai	gpt-4o-mini	1,200	400	<$0.01
+estimate using default rates	demo-seo-writer/demo-seo-writer.php
+demo-seo-writer/demo-seo-writer.php	—	—	—	
+Create rule from this call
+9 items
+
+
+Webhook delivery log
+
+Thank you for creating with WordPress.
+
+Version 7.2

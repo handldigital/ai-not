@@ -1,0 +1,166 @@
+Skip to main content
+Skip to toolbar
+Dashboard
+Home
+Updates
+Posts
+All Posts
+Add Post
+Categories
+Tags
+Media
+Library
+Add Media File
+Pages
+All Pages
+Add Page
+Comments
+Appearance
+Themes
+Add Theme
+Editor
+Fonts
+Plugins
+Installed Plugins
+Add Plugin
+Users
+All Users
+Add User
+Profile
+Tools
+Available Tools
+Import
+Export
+Site Health
+Export Personal Data
+Erase Personal Data
+Theme File Editor
+Plugin File Editor
+Settings
+General
+Connectors
+Writing
+Reading
+Discussion
+Media
+Permalinks
+Privacy
+AI Access Control
+Dashboard
+Rules
+Protections
+Activity
+Insights
+Policy Tools
+Alerts & Settings
+More tools
+Collapse Menu
+About WordPress
+My WordPress Website
+⌘K
+Open command palette
+0
+0 Comments in moderation
+New
+AI Access · 0 blocked today
+admin
+HandL AI Access
+
+Showing sample data
+
+Dashboard
+
+See current AI access, recent activity, and anything that needs attention.
+
+Find a setting
+
+Or start from a policy preset
+
+Panic freeze
+
+Stop all AI Client calls now. Your current policy is saved and restored when the timer ends or you choose Restore now.
+
+Duration 
+15 minutes
+1 hour
+4 hours
+ 
+Update seatbelt
+
+Block AI calls controlled by HandL during WordPress, plugin, and theme updates. Your policy is restored when this protection ends. Off by default.
+
+ Block AI calls during updates
+
+Maximum blocking time (seconds) 
+
+Default: 600 seconds (10 minutes). Protection ends when the update finishes or this limit is reached, whichever comes first. An existing manual freeze stays active.
+
+Getting started
+
+Items are marked done automatically as you finish them. The list hides when everything is done and returns if a completed item changes. If you hide it yourself, it stays hidden.
+
+Not applicable: Review plugins that used AI — No plugin has used AI yet.
+Needs setup: Choose a starter policy pack — Apply Strict, Balanced, or Observe-first in Policy Tools. Open this setting
+Needs setup: Save an alert email — Save an alert email in Alerts & Settings. Open this setting
+Needs setup: Try the policy tester — Run Test this policy in Policy Tools. Open this setting
+Needs setup: Turn on the weekly digest — Turn on the weekly governance digest in Alerts & Settings. Open this setting
+AI coverage
+
+All known AI activity in this log is using the AI Client
+
+Last 200 log entries, covering 1 week
+
+Known AI activity: 9 calls
+Through the AI Client: 9 (identified: 9; unknown: 0)
+Outside the AI Client: 0 (observed, not controlled)
+
+One log entry can represent many calls from the same plugin.
+
+Not counted: calls stopped before this plugin runs, direct cURL requests, and external workers that do not use WordPress HTTP or the AI Client.
+
+Needs attention
+
+Nothing needs your attention. AI access controls are operating normally.
+
+Safety and control
+
+Default: Allow · Learn mode off (rules enforced)
+
+6 blocked calls in this log window.
+
+Alert delivery
+
+Shows whether recent email sends were accepted and whether webhook requests succeeded. Send a test using your saved settings.
+
+Alert email. No send attempts recorded yet.
+
+Estimated spend
+
+Estimated AI spend this month: ~<$0.01 across 2 plugins Top spender: demo-chat-widget/demo-chat-widget.php (~<$0.01 est.).
+
+Based on saved Activity. Calls without token counts or rates are excluded.
+
+$0.01 estimate across the saved log using default rates
+
+Estimated month-end: $0.03 Based on $0.01 so far across 14 of 31 days. Estimate only, not a bill.
+
+Plugin	Estimated $	Calls
+demo-seo-writer/demo-seo-writer.php	$0.01	2
+demo-chat-widget/demo-chat-widget.php	$0.00	7
+Block a plugin
+
+These are the top AI Client callers that the plugin could identify in this log. Block one with a click. You can undo the change from the success notice.
+
+Plugin	Calls	Rule	Actions
+demo-chat-widget/demo-chat-widget.php
+demo-chat-widget/demo-chat-widget.php	7	Default	
+Create rule for this plugin
+
+demo-seo-writer/demo-seo-writer.php
+demo-seo-writer/demo-seo-writer.php	2	Default	
+Create rule for this plugin
+More diagnostics
+
+Thank you for creating with WordPress.
+
+Version 7.2
