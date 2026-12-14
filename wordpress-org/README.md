@@ -5,7 +5,7 @@ These files are **not** shipped inside the plugin ZIP. Commit them to the plugin
 - `banner-772x250.png`
 - `banner-1544x500.png`
 - `screenshot-1.png` … `screenshot-5.png`
-- `blueprints/blueprint.json` — Live Preview / Playground setup (login, install+activate this plugin, complete onboarding, enable logging, seed sample Activity, land on the AI Not Dashboard)
+- `blueprints/blueprint.json` — Live Preview / Playground setup (login, install+activate this plugin, complete onboarding, dismiss the getting-started checklist, enable logging, seed sample Activity, land on the Activity screen)
 
 Icons (`icon-128x128.png`, `icon-256x256.png`) live in the SVN `assets/` folder only; copies for the admin UI are under `assets/` in the plugin tree.
 
@@ -41,7 +41,7 @@ Do this after the Shop-Window PR that updates `wordpress-org/assets/blueprints/b
 
    `https://ps.w.org/handl-ai-connector-access-control/assets/blueprints/blueprint.json`
 
-5. On WordPress.org → the plugin → Advanced → Preview: open the link while still in **Test**, load Playground once, confirm Dashboard + Activity show sample rows.
+5. On WordPress.org → the plugin → Advanced → Preview: open the link while still in **Test**, load Playground once, confirm the first viewport shows sample Activity rows with Allow / Deny badges (and View preview text starts with Sample: on 1.7.0).
 
 6. Switch Preview from **Test** to **public**. The directory page should then show Live Preview and the plugin API `preview_link` should be non-empty.
 
