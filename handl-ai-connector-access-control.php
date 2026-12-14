@@ -44,6 +44,7 @@ register_activation_hook(
 		\HandL\AICAC\Canary::ensure_seeded();
 		\HandL\AICAC\Caps::ensure_registered();
 		\HandL\AICAC\Review_Nudge::ensure_activated_at();
+		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-front-door.php'; \HandL\AICAC\Front_Door::on_activate();
 	}
 );
 

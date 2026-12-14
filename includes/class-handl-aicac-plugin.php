@@ -208,6 +208,7 @@ final class Plugin {
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-tripwire.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-optout.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-quarantine.php';
+		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-front-door.php';
 
 		Policy::instance()->init();
 		Latency::instance()->init();
