@@ -28,6 +28,8 @@ final class Front_Door {
 	 */
 	public const LINK_LABEL = 'Settings';
 
+	public const TTL = 3600;
+
 	/** @var bool */
 	private static $booted = false;
 
@@ -48,8 +50,9 @@ final class Front_Door {
 
 	/**
 	 * Activation-hook entry. Arms a one-shot redirect only for a single
-	 * manual wp-admin activation. Never arms on bulk, network, CLI, AJAX,
-	 * REST, or cron.
+	 * manual wp-admin activation, including Add New's AJAX action
+	 * activate-plugin. The AJAX response itself never redirects. Never arms
+	 * on bulk, network, CLI, REST, cron, or any other AJAX action.
 	 */
 	public static function on_activate(): void {
 		if ( ! self::activation_should_arm() ) {
@@ -60,6 +63,7 @@ final class Front_Door {
 			self::OPTION_KEY,
 			array(
 				'user' => $uid,
+				'at'   => self::now(),
 			),
 			false
 		);
@@ -74,7 +78,7 @@ final class Front_Door {
 		if ( ! self::user_can_open() ) {
 			return $links;
 		}
-		$link = '<a href="' . esc_url( self::destination_url() ) . '">' . esc_html__( self::LINK_LABEL, 'handl-ai-connector-access-control' ) . '</a>';
+		$link = '<a href="' . esc_url( self::destination_url() ) . '">' . esc_html__( 'Settings', 'handl-ai-connector-access-control' ) . '</a>';
 
 		return array( self::LINK_KEY => $link ) + $links;
 	}
@@ -87,6 +91,10 @@ final class Front_Door {
 			return;
 		}
 		if ( ! self::is_followup_admin_page() ) {
+			return;
+		}
+		if ( self::flag_expired() ) {
+			self::disarm();
 			return;
 		}
 
@@ -167,14 +175,30 @@ final class Front_Door {
 	}
 
 	private static function activation_should_arm(): bool {
-		if ( self::is_cli() || self::is_ajax() || self::is_rest() || self::is_cron() ) {
+		if ( self::is_cli() || self::is_rest() || self::is_cron() ) {
 			return false;
 		}
 		if ( self::is_bulk_or_network() ) {
 			return false;
 		}
+		if ( self::is_ajax() ) {
+			return self::is_ajax_activate_plugin();
+		}
 
 		return true;
+	}
+
+	/**
+	 * Add New → Activate posts action=activate-plugin to admin-ajax.php.
+	 * That is the door most people use. Other AJAX stays excluded.
+	 */
+	private static function is_ajax_activate_plugin(): bool {
+		if ( ! isset( $_REQUEST['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return false;
+		}
+		$action = sanitize_key( wp_unslash( (string) $_REQUEST['action'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		return 'activate-plugin' === $action;
 	}
 
 	private static function is_followup_admin_page(): bool {
@@ -212,6 +236,35 @@ final class Front_Door {
 		$raw = get_option( self::OPTION_KEY, null );
 
 		return is_array( $raw );
+	}
+
+	private static function now(): int {
+		if ( isset( $GLOBALS['handl_aicac_test_now'] ) ) {
+			return (int) $GLOBALS['handl_aicac_test_now'];
+		}
+		if ( class_exists( Clock::class ) ) {
+			return Clock::now();
+		}
+
+		return time();
+	}
+
+	private static function armed_at(): int {
+		$raw = get_option( self::OPTION_KEY, null );
+		if ( ! is_array( $raw ) ) {
+			return 0;
+		}
+
+		return (int) ( $raw['at'] ?? 0 );
+	}
+
+	private static function flag_expired(): bool {
+		$at = self::armed_at();
+		if ( $at <= 0 ) {
+			return true;
+		}
+
+		return ( self::now() - $at ) > self::TTL;
 	}
 
 	private static function armed_user_id(): int {

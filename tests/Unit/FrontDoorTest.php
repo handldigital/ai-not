@@ -167,11 +167,55 @@ final class FrontDoorTest extends TestCase {
 		$this->assertSame( '', Front_Door::last_redirect() );
 	}
 
-	public function test_ajax_activation_leaves_no_flag(): void {
+	public function test_ajax_activate_plugin_arms_and_the_next_admin_page_redirects_once(): void {
+		$this->seed_onboard( Onboarding::STATUS_ACTIVE, true );
 		$GLOBALS['handl_aicac_test_doing_ajax'] = true;
+		$_REQUEST['action'] = 'activate-plugin';
+
+		Front_Door::on_activate();
+		Front_Door::maybe_redirect();
+
+		$this->assertTrue( $this->flag_present() );
+		$this->assertSame( '', Front_Door::last_redirect() );
+
+		unset( $GLOBALS['handl_aicac_test_doing_ajax'] );
+		$GLOBALS['handl_aicac_test_is_admin'] = true;
+		Front_Door::maybe_redirect();
+
+		$this->assertStringContainsString( 'handl_aicac_onboard=1', Front_Door::last_redirect() );
+		$this->assertFalse( $this->flag_present() );
+
+		$first = Front_Door::last_redirect();
+		Front_Door::maybe_redirect();
+		$this->assertSame( $first, Front_Door::last_redirect() );
+		$this->assertFalse( $this->flag_present() );
+	}
+
+	public function test_other_ajax_action_leaves_no_flag(): void {
+		$GLOBALS['handl_aicac_test_doing_ajax'] = true;
+		$_REQUEST['action'] = 'heartbeat';
 
 		Front_Door::on_activate();
 
+		$this->assertFalse( $this->flag_present() );
+		$this->assertSame( '', Front_Door::last_redirect() );
+	}
+
+	public function test_flag_older_than_an_hour_is_cleared_without_a_redirect(): void {
+		$now = 1_700_000_000;
+		$GLOBALS['handl_aicac_test_now'] = $now;
+		update_option(
+			Front_Door::OPTION_KEY,
+			array(
+				'user' => 7,
+				'at'   => $now - Front_Door::TTL - 1,
+			),
+			false
+		);
+
+		Front_Door::maybe_redirect();
+
+		$this->assertSame( '', Front_Door::last_redirect() );
 		$this->assertFalse( $this->flag_present() );
 	}
 
@@ -236,6 +280,9 @@ final class FrontDoorTest extends TestCase {
 
 	public function test_label_is_the_existing_settings_string(): void {
 		$this->assertSame( 'Settings', Front_Door::LINK_LABEL );
+		$source = (string) file_get_contents( dirname( __DIR__, 2 ) . '/includes/class-handl-aicac-front-door.php' );
+		$this->assertStringContainsString( "esc_html__( 'Settings', 'handl-ai-connector-access-control' )", $source );
+		$this->assertStringNotContainsString( 'esc_html__( self::LINK_LABEL', $source );
 	}
 
 	public function test_wiring_is_one_line_each_and_readme_free(): void {
@@ -265,7 +312,14 @@ final class FrontDoorTest extends TestCase {
 	}
 
 	private function arm(): void {
-		update_option( Front_Door::OPTION_KEY, array( 'user' => 7 ), false );
+		update_option(
+			Front_Door::OPTION_KEY,
+			array(
+				'user' => 7,
+				'at'   => isset( $GLOBALS['handl_aicac_test_now'] ) ? (int) $GLOBALS['handl_aicac_test_now'] : time(),
+			),
+			false
+		);
 	}
 
 	private function flag_present(): bool {
@@ -287,7 +341,8 @@ final class FrontDoorTest extends TestCase {
 			$GLOBALS['handl_aicac_test_is_network_admin'],
 			$GLOBALS['handl_aicac_test_is_admin'],
 			$GLOBALS['handl_aicac_test_user_id'],
-			$GLOBALS['handl_aicac_test_current_user_can']
+			$GLOBALS['handl_aicac_test_current_user_can'],
+			$GLOBALS['handl_aicac_test_now']
 		);
 	}
 }
