@@ -1,0 +1,1 @@
+{"log_count":9,"top3":[{"decision":"allow","prompt":"Sample: SEO Writer fresh allow","ts":1797226573},{"decision":"deny","prompt":"Sample: Chat Widget deny","ts":1797226538},{"decision":"observe","prompt":"Sample: Chat Widget newcomer hold","ts":1797226493}],"checklist_dismissed":true}

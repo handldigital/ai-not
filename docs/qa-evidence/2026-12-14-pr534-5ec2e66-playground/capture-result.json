@@ -1,0 +1,44 @@
+{
+  "finalUrl": "http://127.0.0.1:9412/wp-admin/admin.php?page=handl-aicac-activity#handl-aicac-report-window",
+  "hashKept": true,
+  "reportTop": 31.875,
+  "scrolledNearReport": true,
+  "viewportBadges": [
+    {
+      "text": "allow",
+      "top": 271,
+      "left": 345
+    },
+    {
+      "text": "deny",
+      "top": 404,
+      "left": 345
+    },
+    {
+      "text": "observe",
+      "top": 556,
+      "left": 345
+    },
+    {
+      "text": "deny",
+      "top": 709,
+      "left": 345
+    },
+    {
+      "text": "deny",
+      "top": 861,
+      "left": 345
+    }
+  ],
+  "viewportBadgeCount": 5,
+  "distinctDecisions": [
+    "allow",
+    "deny",
+    "observe"
+  ],
+  "hasNonDeny": true,
+  "sampleOk": true,
+  "previewSnippet": "View preview\nSample: SEO Writer fresh allow",
+  "needsSetup": false,
+  "phpNoise": []
+}
