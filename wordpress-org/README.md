@@ -41,7 +41,7 @@ Do this after the Shop-Window PR that updates `wordpress-org/assets/blueprints/b
 
    `https://ps.w.org/handl-ai-connector-access-control/assets/blueprints/blueprint.json`
 
-5. On WordPress.org → the plugin → Advanced → Preview: open the link while still in **Test**, load Playground once, confirm the first viewport shows sample Activity rows with Allow / Deny badges (and View preview text starts with Sample: on 1.7.0).
+5. On WordPress.org → the plugin → Advanced → Preview: open the link while still in **Test**, load Playground once, confirm the first viewport shows at least three sample Activity rows with mixed Allow / Deny / Observe badges (and View preview text starts with Sample: on 1.7.0).
 
 6. Switch Preview from **Test** to **public**. The directory page should then show Live Preview and the plugin API `preview_link` should be non-empty.
 
