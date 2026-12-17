@@ -8771,7 +8771,7 @@ echo '<p class="description">' . esc_html__( 'Plugin rules set the main access l
 			} else {
 				echo '<strong>' . esc_html( $plugin_label ) . '</strong>';
 			}
-			echo '<br /><code>' . esc_html( $plugin ) . '</code>';
+			echo '<br /><code title="' . esc_attr( $plugin ) . '">' . esc_html( $plugin ) . '</code>';
 			if ( $file ) {
 				echo '<br /><span class="description" style="font-size:11px;">' . esc_html( wp_basename( $file ) ) . '</span>';
 			}
