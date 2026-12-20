@@ -1,0 +1,227 @@
+{
+  "activity-1440x900": {
+    "url": "http://127.0.0.1:9537/wp-admin/admin.php?page=handl-aicac-activity",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollY": 0,
+    "pageHorizontalScroll": false,
+    "docScrollWidth": 1440,
+    "frameClientWidth": 1194,
+    "frameScrollWidth": 1312,
+    "tableWidth": 1312,
+    "rowCount": 9,
+    "rowHeights": [
+      153,
+      153,
+      153,
+      153,
+      153,
+      153
+    ],
+    "fullRowsInViewport": 1,
+    "top3Decisions": [
+      "deny",
+      "deny",
+      "deny"
+    ],
+    "firstRowActionButtons": [
+      {
+        "text": "",
+        "left": 1356,
+        "right": 1424,
+        "fullyVisible": true
+      },
+      {
+        "text": "",
+        "left": 1428,
+        "right": 1493,
+        "fullyVisible": false
+      },
+      {
+        "text": "Create rule from this call",
+        "left": 1356,
+        "right": 1506,
+        "fullyVisible": false
+      }
+    ],
+    "actionButtonCount": 27,
+    "pluginCodeTitle": null,
+    "phpNotice": false
+  },
+  "activity-1280x800": {
+    "url": "http://127.0.0.1:9537/wp-admin/admin.php?page=handl-aicac-activity",
+    "viewport": [
+      1280,
+      800
+    ],
+    "scrollY": 0,
+    "pageHorizontalScroll": false,
+    "docScrollWidth": 1280,
+    "frameClientWidth": 1034,
+    "frameScrollWidth": 1312,
+    "tableWidth": 1312,
+    "rowCount": 9,
+    "rowHeights": [
+      153,
+      153,
+      153,
+      153,
+      153,
+      153
+    ],
+    "fullRowsInViewport": 0,
+    "top3Decisions": [
+      "deny",
+      "deny",
+      "deny"
+    ],
+    "firstRowActionButtons": [
+      {
+        "text": "",
+        "left": 1356,
+        "right": 1424,
+        "fullyVisible": false
+      },
+      {
+        "text": "",
+        "left": 1428,
+        "right": 1493,
+        "fullyVisible": false
+      },
+      {
+        "text": "Create rule from this call",
+        "left": 1356,
+        "right": 1506,
+        "fullyVisible": false
+      }
+    ],
+    "actionButtonCount": 27,
+    "pluginCodeTitle": null,
+    "phpNotice": false
+  },
+  "activity-1024x768": {
+    "url": "http://127.0.0.1:9537/wp-admin/admin.php?page=handl-aicac-activity",
+    "viewport": [
+      1024,
+      768
+    ],
+    "scrollY": 0,
+    "pageHorizontalScroll": false,
+    "docScrollWidth": 1024,
+    "frameClientWidth": 778,
+    "frameScrollWidth": 1312,
+    "tableWidth": 1312,
+    "rowCount": 9,
+    "rowHeights": [
+      153,
+      153,
+      153,
+      153,
+      153,
+      153
+    ],
+    "fullRowsInViewport": 0,
+    "top3Decisions": [
+      "deny",
+      "deny",
+      "deny"
+    ],
+    "firstRowActionButtons": [
+      {
+        "text": "",
+        "left": 1356,
+        "right": 1424,
+        "fullyVisible": false
+      },
+      {
+        "text": "",
+        "left": 1428,
+        "right": 1493,
+        "fullyVisible": false
+      },
+      {
+        "text": "Create rule from this call",
+        "left": 1356,
+        "right": 1506,
+        "fullyVisible": false
+      }
+    ],
+    "actionButtonCount": 27,
+    "pluginCodeTitle": null,
+    "phpNotice": false
+  },
+  "landing-1440x900": {
+    "url": "http://127.0.0.1:9537/wp-admin/admin.php?page=handl-aicac-activity#handl-aicac-report-window",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollY": 0,
+    "pageHorizontalScroll": false,
+    "docScrollWidth": 1440,
+    "frameClientWidth": 1194,
+    "frameScrollWidth": 1312,
+    "tableWidth": 1312,
+    "rowCount": 9,
+    "rowHeights": [
+      153,
+      153,
+      153,
+      153,
+      153,
+      153
+    ],
+    "fullRowsInViewport": 1,
+    "top3Decisions": [
+      "deny",
+      "deny",
+      "deny"
+    ],
+    "firstRowActionButtons": [
+      {
+        "text": "",
+        "left": 1356,
+        "right": 1424,
+        "fullyVisible": true
+      },
+      {
+        "text": "",
+        "left": 1428,
+        "right": 1493,
+        "fullyVisible": false
+      },
+      {
+        "text": "Create rule from this call",
+        "left": 1356,
+        "right": 1506,
+        "fullyVisible": false
+      }
+    ],
+    "actionButtonCount": 27,
+    "pluginCodeTitle": null,
+    "phpNotice": false
+  },
+  "insights-1440x900": {
+    "url": "http://127.0.0.1:9537/wp-admin/admin.php?page=handl-aicac-insights",
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollY": 0,
+    "pageHorizontalScroll": false,
+    "docScrollWidth": 1440,
+    "frameClientWidth": null,
+    "frameScrollWidth": null,
+    "tableWidth": null,
+    "rowCount": 0,
+    "rowHeights": [],
+    "fullRowsInViewport": 0,
+    "top3Decisions": [],
+    "firstRowActionButtons": [],
+    "actionButtonCount": 0,
+    "pluginCodeTitle": null,
+    "phpNotice": false
+  }
+}
