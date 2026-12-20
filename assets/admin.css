@@ -118,24 +118,62 @@
 	word-break: break-all;
 }
 
+/* #536: 13 columns must fit a 1440/1280 laptop. Tighter cell padding, a
+ * two-line Time, and ids that never break mid-token; below ~1100px the
+ * frame (not the page) scrolls sideways. */
+.handl-aicac-log-table {
+	min-width: 960px;
+}
+
+.handl-aicac-log-table th,
+.handl-aicac-log-table td {
+	padding-left: 4px;
+	padding-right: 4px;
+}
+
 .handl-aicac-log-table .column-time {
-	white-space: nowrap;
-	width: 11em;
+	min-width: 5.2em;
+	width: 5.2em;
 }
 
 .handl-aicac-log-table .column-operation {
-	width: 10em;
+	width: 6em;
+}
+
+.handl-aicac-log-table .column-operation code,
+.handl-aicac-log-table .column-provider code,
+.handl-aicac-log-table .column-model code {
+	overflow-wrap: normal;
+	white-space: nowrap;
+	word-break: normal;
 }
 
 .handl-aicac-log-table .column-provider,
 .handl-aicac-log-table .column-model {
-	width: 8em;
+	width: 7em;
 }
 
 .handl-aicac-log-table .column-tokens {
-	width: 5.5em;
+	width: 4.5em;
 	text-align: right;
+}
+
+/* Wide screens have room for the cost note on one line (keeps rows short). */
+@media (min-width: 1400px) {
+	.handl-aicac-log-table .handl-aicac-est-cost .description {
+		white-space: nowrap;
+	}
+}
+
+/* Plugin path (9th column): one truncated line; full path stays in the
+ * DOM and in the title attribute. */
+.handl-aicac-log-table td:nth-child(9) code {
+	display: block;
+	max-width: 9.5em;
+	overflow: hidden;
+	text-overflow: ellipsis;
 	white-space: nowrap;
+	word-break: normal;
 }
 
 .handl-aicac-token-count {
@@ -177,6 +215,15 @@
 	vertical-align: middle;
 }
 
+.handl-aicac-log-table .column-actions .button {
+	font-size: 12px;
+	line-height: 1.4;
+	min-height: 28px;
+	padding: 2px 8px;
+	text-align: left;
+	white-space: normal;
+}
+
 .handl-aicac-quick-actions .button-small {
 	height: auto;
 	line-height: 1.4;
@@ -185,7 +232,7 @@
 }
 
 .handl-aicac-log-table .column-actions {
-	width: 11em;
+	width: 9.5em;
 	vertical-align: top;
 }
 
