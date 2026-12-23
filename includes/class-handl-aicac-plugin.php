@@ -209,6 +209,7 @@ final class Plugin {
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-optout.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-quarantine.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-phrasebook.php';
+		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prompter.php';
 
 		Policy::instance()->init();
 		Latency::instance()->init();
@@ -339,6 +340,7 @@ final class Plugin {
 		Optout::init();
 		Quarantine::init();
 		Phrasebook::init();
+		Prompter::init();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-cli.php';
