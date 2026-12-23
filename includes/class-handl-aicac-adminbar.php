@@ -223,6 +223,15 @@ final class Adminbar {
 			$count
 		);
 
+		// AICAC-ONE-STORY (#540): sample rows are never counted, so say so.
+		if ( self::has_sample_rows( $log ) ) {
+			$badge = sprintf(
+				/* translators: %d: blocked AI Client calls today, excluding sample data */
+				_n( 'AI Access · %d blocked today (sample data not counted)', 'AI Access · %d blocked today (sample data not counted)', $count, 'handl-ai-connector-access-control' ),
+				$count
+			);
+		}
+
 		$status = '';
 		if ( 'freeze' === $state ) {
 			$status = __( 'Panic freeze active', 'handl-ai-connector-access-control' );
@@ -243,6 +252,24 @@ final class Adminbar {
 			'protections_url' => $protections,
 			'freeze_url'      => $protections,
 		);
+	}
+
+	/**
+	 * Whether the log currently holds Demo Mode sample rows.
+	 *
+	 * @param array<int,mixed> $log
+	 */
+	public static function has_sample_rows( array $log ): bool {
+		if ( ! class_exists( Demo_Mode::class ) ) {
+			return false;
+		}
+		foreach ( $log as $row ) {
+			if ( is_array( $row ) && Demo_Mode::is_demo_row( $row ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
