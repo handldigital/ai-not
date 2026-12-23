@@ -213,6 +213,7 @@ final class Plugin {
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-toolbelt.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prehistory.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-signpost.php';
+		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-front-door.php';
 
 		Policy::instance()->init();
 		Latency::instance()->init();
