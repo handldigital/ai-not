@@ -49,6 +49,7 @@ final class New_Plugin {
 
 	public function init(): void {
 		add_action( 'activated_plugin', array( $this, 'on_activated_plugin' ), 10, 2 );
+		add_action( 'deleted_plugin', array( $this, 'on_deleted_plugin' ), 10, 2 );
 		add_action( 'handl_aicac_protections_settings', array( $this, 'render_hold_settings' ) );
 		add_filter( 'pre_update_option_' . Plugin::OPTION_KEY, array( self::class, 'merge_hold_on_policy_save' ), 10, 2 );
 		add_action( 'admin_post_' . self::ACTION_ALLOW, array( $this, 'handle_hold_allow' ) );
@@ -88,6 +89,32 @@ final class New_Plugin {
 	}
 
 	/**
+	 * A deleted plugin stops asking for a decision. Allow and Deny rules stay.
+	 *
+	 * @param string $plugin  Plugin basename.
+	 * @param bool   $deleted Whether WordPress removed the files.
+	 */
+	public function on_deleted_plugin( $plugin, $deleted = true ): void {
+		if ( empty( $deleted ) ) {
+			return;
+		}
+		$basename = Plugin_Profile::sanitize_plugin( $plugin );
+		if ( '' === $basename ) {
+			return;
+		}
+
+		$policy  = Policy::get_policy();
+		$pending = self::sanitize_pending( $policy['new_plugin_pending'] ?? array() );
+		if ( ! isset( $pending[ $basename ] ) ) {
+			return;
+		}
+
+		unset( $pending[ $basename ] );
+		$policy['new_plugin_pending'] = $pending;
+		Policy::save_policy( $policy );
+	}
+
+	/**
 	 * Admin notice listing plugins awaiting review (manage_options only).
 	 */
 	public function maybe_admin_notice(): void {
@@ -100,7 +127,7 @@ final class New_Plugin {
 			return;
 		}
 
-		$pending = self::pending_plugins( $policy );
+		$pending = self::installed_pending_plugins( $policy );
 		if ( empty( $pending ) ) {
 			return;
 		}
@@ -405,6 +432,49 @@ final class New_Plugin {
 		$keys    = array_keys( $pending );
 		sort( $keys );
 		return $keys;
+	}
+
+	/**
+	 * Pending basenames whose plugin file is still on disk.
+	 *
+	 * A deleted file is not counted and not listed, even if the stored
+	 * pending map has not been cleaned yet. Deactivated plugins stay
+	 * (the file is still there). Stored pending is unchanged here so
+	 * callers that key off the map, not the notice, keep today's behavior.
+	 *
+	 * @param array<string,mixed> $policy
+	 * @return list<string>
+	 */
+	public static function installed_pending_plugins( array $policy ): array {
+		$listed = array();
+		foreach ( self::pending_plugins( $policy ) as $basename ) {
+			if ( self::plugin_file_installed( $basename ) ) {
+				$listed[] = $basename;
+			}
+		}
+		return $listed;
+	}
+
+	/**
+	 * True when the plugin main file is still installed.
+	 *
+	 * When the plugins directory cannot be resolved, assume installed so
+	 * a missing constant cannot hide every pending plugin.
+	 */
+	public static function plugin_file_installed( string $basename ): bool {
+		$basename = Plugin_Profile::sanitize_plugin( $basename );
+		if ( '' === $basename ) {
+			return false;
+		}
+		if ( ! defined( 'WP_PLUGIN_DIR' ) || ! is_string( WP_PLUGIN_DIR ) || '' === WP_PLUGIN_DIR ) {
+			return true;
+		}
+		$root = rtrim( wp_normalize_path( WP_PLUGIN_DIR ), '/' );
+		$path = wp_normalize_path( $root . '/' . $basename );
+		if ( 0 !== strpos( $path, $root . '/' ) ) {
+			return false;
+		}
+		return is_file( $path );
 	}
 
 	/**

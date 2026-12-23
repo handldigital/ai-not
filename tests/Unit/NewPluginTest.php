@@ -23,6 +23,8 @@ final class NewPluginTest extends TestCase {
 
 	protected function tearDown(): void {
 		$GLOBALS['handl_aicac_test_options'] = array();
+		unset( $GLOBALS['handl_aicac_test_plugins'] );
+		$this->remove_ghost_fixtures();
 		parent::tearDown();
 	}
 
@@ -395,5 +397,182 @@ final class NewPluginTest extends TestCase {
 			'newcomer_hold_watch_ack' => array( 'b/b.php' => 3 ),
 		);
 		$this->assertSame( array( 'a/a.php' ), New_Plugin::hold_notice_plugins( $policy ) );
+	}
+
+	public function test_deleted_plugin_drops_pending_and_keeps_rules(): void {
+		$gone = 'aicac-ghosts-525/gone.php';
+		$stay = 'aicac-ghosts-525/stay.php';
+		$this->touch_plugin_file( $stay, 'Stay Plugin' );
+		$this->touch_plugin_file( $gone, 'Gone Plugin' );
+		unlink( $this->plugin_fixture_path( $gone ) );
+
+		$policy = array(
+			'default'                   => 'allow',
+			'plugins'                   => array(
+				$gone => 'allow',
+				$stay => 'deny',
+			),
+			'new_plugin_review_enabled' => true,
+			'new_plugin_interim'        => 'deny',
+			'new_plugin_known'          => array( 'already/on.php' ),
+			'new_plugin_pending'        => array(
+				$gone => 1_700_000_000,
+				$stay => 1_700_000_001,
+			),
+		);
+		$GLOBALS['handl_aicac_test_options'][ Plugin::OPTION_KEY ] = $policy;
+
+		New_Plugin::instance()->on_deleted_plugin( $gone, true );
+
+		$stored = Policy::get_policy();
+		$this->assertArrayNotHasKey( $gone, $stored['new_plugin_pending'] );
+		$this->assertArrayHasKey( $stay, $stored['new_plugin_pending'] );
+		$this->assertSame( 'allow', $stored['plugins'][ $gone ] );
+		$this->assertSame( 'deny', $stored['plugins'][ $stay ] );
+		$this->assertContains( 'already/on.php', $stored['new_plugin_known'] );
+		$this->assertNotContains( $gone, New_Plugin::installed_pending_plugins( $stored ) );
+		$this->assertContains( $stay, New_Plugin::installed_pending_plugins( $stored ) );
+	}
+
+	public function test_failed_delete_keeps_pending(): void {
+		$basename = 'aicac-ghosts-525/kept.php';
+		$policy   = array(
+			'new_plugin_review_enabled' => true,
+			'new_plugin_pending'        => array( $basename => 1_700_000_000 ),
+			'plugins'                   => array( $basename => 'deny' ),
+		);
+		$GLOBALS['handl_aicac_test_options'][ Plugin::OPTION_KEY ] = $policy;
+
+		New_Plugin::instance()->on_deleted_plugin( $basename, false );
+
+		$stored = Policy::get_policy();
+		$this->assertArrayHasKey( $basename, $stored['new_plugin_pending'] );
+		$this->assertSame( 'deny', $stored['plugins'][ $basename ] );
+	}
+
+	public function test_deleted_file_is_not_counted_or_listed(): void {
+		$gone = 'aicac-ghosts-525/missing.php';
+		$stay = 'aicac-ghosts-525/idle.php';
+		$this->touch_plugin_file( $stay, 'Idle Plugin' );
+
+		$policy = array(
+			'new_plugin_review_enabled' => true,
+			'new_plugin_pending'        => array(
+				$gone => 1_700_000_000,
+				$stay => 1_700_000_001,
+			),
+		);
+
+		$listed = New_Plugin::installed_pending_plugins( $policy );
+		$this->assertSame( array( $stay ), $listed );
+		$this->assertContains( $gone, New_Plugin::pending_plugins( $policy ), 'Stored map still has the ghost until deleted_plugin runs' );
+
+		$GLOBALS['handl_aicac_test_current_user_can'] = true;
+		$GLOBALS['handl_aicac_test_options'][ Plugin::OPTION_KEY ] = $policy;
+		ob_start();
+		New_Plugin::instance()->maybe_admin_notice();
+		$html = (string) ob_get_clean();
+		unset( $GLOBALS['handl_aicac_test_current_user_can'] );
+
+		$this->assertStringContainsString( '1 new plugin needs an AI access decision.', $html );
+		$this->assertStringContainsString( 'Idle Plugin', $html );
+		$this->assertStringNotContainsString( $gone, $html );
+		$this->assertStringNotContainsString( 'missing.php', $html );
+	}
+
+	public function test_deactivated_plugin_stays_listed_by_name(): void {
+		$basename = 'aicac-ghosts-525/asleep.php';
+		$this->touch_plugin_file( $basename, 'Asleep Plugin' );
+
+		$policy = array(
+			'new_plugin_review_enabled' => true,
+			'new_plugin_pending'        => array( $basename => 1_700_000_000 ),
+		);
+		$GLOBALS['handl_aicac_test_options'][ Plugin::OPTION_KEY ] = $policy;
+		$GLOBALS['handl_aicac_test_current_user_can'] = true;
+
+		ob_start();
+		New_Plugin::instance()->maybe_admin_notice();
+		$html = (string) ob_get_clean();
+		unset( $GLOBALS['handl_aicac_test_current_user_can'] );
+
+		$this->assertContains( $basename, New_Plugin::installed_pending_plugins( $policy ) );
+		$this->assertStringContainsString( 'Asleep Plugin', $html );
+		$this->assertStringContainsString( '1 new plugin needs an AI access decision.', $html );
+	}
+
+	public function test_reinstall_makes_deleted_plugin_pending_again(): void {
+		$basename = 'aicac-ghosts-525/back.php';
+		$policy   = array(
+			'default'                   => 'allow',
+			'plugins'                   => array( $basename => 'allow' ),
+			'new_plugin_review_enabled' => true,
+			'new_plugin_interim'        => 'observe',
+			'new_plugin_known'          => array(),
+			'new_plugin_pending'        => array( $basename => 1_700_000_000 ),
+		);
+		$GLOBALS['handl_aicac_test_options'][ Plugin::OPTION_KEY ] = $policy;
+
+		New_Plugin::instance()->on_deleted_plugin( $basename, true );
+		$after_delete = Policy::get_policy();
+		$this->assertArrayNotHasKey( $basename, $after_delete['new_plugin_pending'] );
+		$this->assertSame( 'allow', $after_delete['plugins'][ $basename ] );
+
+		$this->touch_plugin_file( $basename, 'Back Plugin' );
+		New_Plugin::instance()->on_activated_plugin( $basename, false );
+
+		$reinstalled = Policy::get_policy();
+		$this->assertArrayHasKey( $basename, $reinstalled['new_plugin_pending'] );
+		$this->assertSame( 'allow', $reinstalled['plugins'][ $basename ], 'Reinstall must not replace an existing Allow or Deny rule' );
+		$this->assertTrue( New_Plugin::is_pending( $reinstalled, $basename ) );
+	}
+
+	public function test_no_installed_pending_means_no_notice(): void {
+		$gone = 'aicac-ghosts-525/only-gone.php';
+		$policy = array(
+			'new_plugin_review_enabled' => true,
+			'new_plugin_pending'        => array( $gone => 1_700_000_000 ),
+		);
+		$GLOBALS['handl_aicac_test_options'][ Plugin::OPTION_KEY ] = $policy;
+		$GLOBALS['handl_aicac_test_current_user_can'] = true;
+
+		ob_start();
+		New_Plugin::instance()->maybe_admin_notice();
+		$html = (string) ob_get_clean();
+		unset( $GLOBALS['handl_aicac_test_current_user_can'] );
+
+		$this->assertSame( '', $html );
+		$this->assertSame( array(), New_Plugin::installed_pending_plugins( $policy ) );
+	}
+
+	private function plugin_fixture_path( string $basename ): string {
+		$root = defined( 'WP_PLUGIN_DIR' ) ? (string) WP_PLUGIN_DIR : sys_get_temp_dir() . '/handl-aicac-plugins';
+		return rtrim( $root, '/' ) . '/' . $basename;
+	}
+
+	private function touch_plugin_file( string $basename, string $name ): void {
+		$path = $this->plugin_fixture_path( $basename );
+		$dir  = dirname( $path );
+		if ( ! is_dir( $dir ) ) {
+			mkdir( $dir, 0777, true );
+		}
+		file_put_contents( $path, "<?php\n/* Plugin Name: " . $name . " */\n" );
+		if ( ! isset( $GLOBALS['handl_aicac_test_plugins'] ) || ! is_array( $GLOBALS['handl_aicac_test_plugins'] ) ) {
+			$GLOBALS['handl_aicac_test_plugins'] = array();
+		}
+		$GLOBALS['handl_aicac_test_plugins'][ $basename ] = array( 'Name' => $name );
+	}
+
+	private function remove_ghost_fixtures(): void {
+		$root = $this->plugin_fixture_path( 'aicac-ghosts-525' );
+		if ( ! is_dir( $root ) ) {
+			return;
+		}
+		foreach ( glob( $root . '/*.php' ) ?: array() as $file ) {
+			if ( is_file( $file ) ) {
+				unlink( $file );
+			}
+		}
+		@rmdir( $root );
 	}
 }
