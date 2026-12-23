@@ -1,0 +1,63 @@
+{
+ "1-demo-widget": {
+  "adminbar": "AI Access · 0 blocked today (sample data not counted)",
+  "widget": "Mode: Enforce · setup not finished\n\nSample rows are a preview and are not counted. Logging is off for real calls.\n\nReview policy Open Activity",
+  "setupHref": "http://127.0.0.1:9642/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1",
+  "phpNotice": false
+ },
+ "2-demo-activity": {
+  "adminbar": "AI Access · 0 blocked today (sample data not counted)",
+  "widget": null,
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "3-removed": {
+  "adminbar": "AI Access · 0 blocked today",
+  "widget": "Mode: Enforce · setup not finished\n\nActivity logging is off. Turn it on to see 24-hour totals.\n\nReview policy Open Activity",
+  "setupHref": "http://127.0.0.1:9642/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1",
+  "phpNotice": false
+ },
+ "4-real-unfinished": {
+  "adminbar": "AI Access · 2 blocked today",
+  "widget": "Mode: Enforce · setup not finished\n\nLast 24 hours\n\n2 AI Client calls\n2 blocked calls\n0 direct AI connections detected (0 blocked)\n\nTop plugins\n\nAkismet Anti-spam: Spam Protection (2)\n\nReview policy Open Activity",
+  "setupHref": "http://127.0.0.1:9642/wp-admin/admin.php?page=handl-aicac&handl_aicac_onboard=1",
+  "phpNotice": false
+ },
+ "5-real-finished": {
+  "adminbar": "AI Access · 2 blocked today",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n2 AI Client calls\n2 blocked calls\n0 direct AI connections detected (0 blocked)\n\nTop plugins\n\nAkismet Anti-spam: Spam Protection (2)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "6-real-off": {
+  "adminbar": "AI Access · 2 blocked today",
+  "widget": "Mode: Enforce\n\nActivity logging is off. Turn it on to see 24-hour totals.\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "7-demo-finished": {
+  "adminbar": "AI Access · 0 blocked today (sample data not counted)",
+  "widget": "Mode: Enforce\n\nSample rows are a preview and are not counted. Logging is off for real calls.\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "8-demo-logging-on": {
+  "adminbar": "AI Access · 0 blocked today (sample data not counted)",
+  "widget": "Mode: Enforce\n\nNo AI activity in the last 24 hours (sample data not counted).\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "9-demo-on-plus-real": {
+  "adminbar": "AI Access · 1 blocked today (sample data not counted)",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n1 AI Client call\n1 blocked call (sample data not counted)\n0 direct AI connections detected (0 blocked)\n\nTop plugins\n\nAkismet Anti-spam: Spam Protection (1)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "10-dismissed": {
+  "adminbar": "AI Access · 1 blocked today (sample data not counted)",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n1 AI Client call\n1 blocked call (sample data not counted)\n0 direct AI connections detected (0 blocked)\n\nTop plugins\n\nAkismet Anti-spam: Spam Protection (1)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "setupLinkShowsWizard": true
+}

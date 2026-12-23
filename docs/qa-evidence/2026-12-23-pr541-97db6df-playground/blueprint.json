@@ -1,0 +1,4 @@
+{"preferredVersions":{"php":"8.2","wp":"latest"},"features":{"networking":true},"steps":[
+{"step":"login","username":"admin","password":"password"},
+{"step":"activatePlugin","pluginPath":"handl-ai-connector-access-control/handl-ai-connector-access-control.php"},
+{"step":"runPHP","code":"<?php require_once '/wordpress/wp-load.php'; \\HandL\\AICAC\\Demo_Mode::seed();"}]}

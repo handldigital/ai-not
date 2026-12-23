@@ -1,0 +1,62 @@
+{
+ "1-demo-widget": {
+  "adminbar": "AI Access · 0 blocked today",
+  "widget": "Mode: Enforce\n\nActivity logging is off. Turn it on to see 24-hour totals.\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "2-demo-activity": {
+  "adminbar": "AI Access · 0 blocked today",
+  "widget": null,
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "3-removed": {
+  "adminbar": "AI Access · 0 blocked today",
+  "widget": "Mode: Enforce\n\nActivity logging is off. Turn it on to see 24-hour totals.\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "4-real-unfinished": {
+  "adminbar": "AI Access · 2 blocked today",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n2 AI Client calls\n2 blocked calls\n0 direct AI connections detected (0 blocked)\n\nTop plugins\n\nAkismet Anti-spam: Spam Protection (2)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "5-real-finished": {
+  "adminbar": "AI Access · 2 blocked today",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n2 AI Client calls\n2 blocked calls\n0 direct AI connections detected (0 blocked)\n\nTop plugins\n\nAkismet Anti-spam: Spam Protection (2)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "6-real-off": {
+  "adminbar": "AI Access · 2 blocked today",
+  "widget": "Mode: Enforce\n\nActivity logging is off. Turn it on to see 24-hour totals.\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "7-demo-finished": {
+  "adminbar": "AI Access · 0 blocked today",
+  "widget": "Mode: Enforce\n\nActivity logging is off. Turn it on to see 24-hour totals.\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "8-demo-logging-on": {
+  "adminbar": "AI Access · 0 blocked today",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n7 AI Client calls\n6 blocked calls\n0 direct AI connections detected (0 blocked)\nEstimated spend $0.00\n\nTop plugins\n\ndemo-chat-widget/demo-chat-widget.php (7)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "9-demo-on-plus-real": {
+  "adminbar": "AI Access · 1 blocked today",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n8 AI Client calls\n7 blocked calls\n0 direct AI connections detected (0 blocked)\nEstimated spend $0.00\n\nTop plugins\n\ndemo-chat-widget/demo-chat-widget.php (7)\nAkismet Anti-spam: Spam Protection (1)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ },
+ "10-dismissed": {
+  "adminbar": "AI Access · 1 blocked today",
+  "widget": "Mode: Enforce\n\nLast 24 hours\n\n8 AI Client calls\n7 blocked calls\n0 direct AI connections detected (0 blocked)\nEstimated spend $0.00\n\nTop plugins\n\ndemo-chat-widget/demo-chat-widget.php (7)\nAkismet Anti-spam: Spam Protection (1)\n\nReview policy Open Activity",
+  "setupHref": null,
+  "phpNotice": false
+ }
+}
