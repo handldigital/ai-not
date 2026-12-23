@@ -1,0 +1,131 @@
+# Demo locale for the translation pipeline. Not a complete Turkish translation.
+# Copyright (C) 2026 Haktan Suren
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: HandL AI Connector Access Control 1.7.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/handl-ai-connector-access-control\n"
+"Last-Translator: Kent Brockman\n"
+"Language-Team: Demo tr_TR\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"PO-Revision-Date: 2026-12-20 05:45+0000\n"
+"X-Generator: Kent Brockman\n"
+"X-Domain: handl-ai-connector-access-control\n"
+
+msgid "HandL AI Connector Access Control"
+msgstr "HandL AI Connector Erişim Denetimi"
+
+msgid "See AI activity from WordPress plugins, decide what each plugin may do, and block unwanted prompts through the WordPress AI Client."
+msgstr "WordPress eklentilerinden gelen yapay zeka etkinliğini görün, her eklentinin ne yapabileceğine karar verin ve istenmeyen istemleri WordPress AI Client üzerinden engelleyin."
+
+msgid "AI Access Control"
+msgstr "AI Erişim Denetimi"
+
+msgid "Dashboard"
+msgstr "Pano"
+
+msgid "Rules"
+msgstr "Kurallar"
+
+msgid "Protections"
+msgstr "Korumalar"
+
+msgid "Activity"
+msgstr "Etkinlik"
+
+msgid "Insights"
+msgstr "İçgörüler"
+
+msgid "Policy Tools"
+msgstr "Politika Araçları"
+
+msgid "Alerts & Settings"
+msgstr "Uyarılar ve Ayarlar"
+
+msgid "HandL AI Access"
+msgstr "HandL AI Erişimi"
+
+msgid "Waiting room"
+msgstr "Bekleme odası"
+
+msgid "Allow"
+msgstr "İzin ver"
+
+msgid "Deny"
+msgstr "Reddet"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "More tools"
+msgstr "Diğer araçlar"
+
+msgid "Welcome back"
+msgstr "Tekrar hoş geldiniz"
+
+msgid "Activity log"
+msgstr "Etkinlik günlüğü"
+
+msgid "Plugins"
+msgstr "Eklentiler"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Inactive"
+msgstr "Devre dışı"
+
+msgid "Observe"
+msgstr "İzle"
+
+msgid "Blocked"
+msgstr "Engellendi"
+
+msgid "Allowed"
+msgstr "İzin verildi"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Today"
+msgstr "Bugün"
+
+msgid "Plugin"
+msgstr "Eklenti"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "User"
+msgstr "Kullanıcı"
+
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+msgid "Cost"
+msgstr "Maliyet"
+
+msgid "Calls"
+msgstr "Çağrılar"
+
+msgid "Alerts"
+msgstr "Uyarılar"
