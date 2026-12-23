@@ -124,19 +124,32 @@ final class Dashboard_Widget {
 	 * @return array{activity:array<string,mixed>,top:list<array{plugin:?string,calls:int,label:string}>,sample:bool,setup_unfinished:bool}
 	 */
 	public static function build_snapshot( array $policy, array $log, int $now, $onboard_state = null ): array {
+		// AICAC-ONE-STORY (#540): skip sample rows like the admin bar, so both show one number.
+		$sample = Adminbar::has_sample_rows( $log );
+		if ( $sample ) {
+			$log = array_values(
+				array_filter(
+					$log,
+					static function ( $row ): bool {
+						return ! is_array( $row ) || ! Demo_Mode::skip_emitters( $row );
+					}
+				)
+			);
+		}
+
 		$activity = Rest::build_activity_summary( $policy, $log, self::WINDOW, $now );
 		$top      = self::top_plugins_by_calls( $policy, $log, $now, 3 );
 
 		return array(
 			'activity'         => $activity,
 			'top'              => $top,
-			'sample'           => Adminbar::has_sample_rows( $log ),
+			'sample'           => $sample,
 			'setup_unfinished' => self::is_setup_unfinished( $onboard_state ),
 		);
 	}
 
 	/**
-	 * Quick setup applies to this install and has not been completed. Read-only:
+	 * Quick setup applies to this install and is neither completed nor dismissed. Read-only:
 	 * a missing option is not initialized here.
 	 *
 	 * @param mixed $raw Raw Quick setup option.
@@ -147,7 +160,7 @@ final class Dashboard_Widget {
 		}
 		$state = Onboarding::sanitize_state( $raw );
 
-		return $state['eligible'] && Onboarding::STATUS_COMPLETE !== $state['status'];
+		return $state['eligible'] && Onboarding::STATUS_ACTIVE === $state['status'];
 	}
 
 	private static function has_sample_rows(): bool {
@@ -269,6 +282,8 @@ final class Dashboard_Widget {
 			echo '<p class="description">' . esc_html__( 'Sample rows are a preview and are not counted. Logging is off for real calls.', 'handl-ai-connector-access-control' ) . '</p>';
 		} elseif ( 'logging_disabled' === $status ) {
 			echo '<p class="description">' . esc_html__( 'Activity logging is off. Turn it on to see 24-hour totals.', 'handl-ai-connector-access-control' ) . '</p>';
+		} elseif ( 'no_data' === $status && ! empty( $snapshot['sample'] ) ) {
+			echo '<p class="description">' . esc_html__( 'No AI activity in the last 24 hours (sample data not counted).', 'handl-ai-connector-access-control' ) . '</p>';
 		} elseif ( 'no_data' === $status ) {
 			echo '<p class="description">' . esc_html__( 'No AI activity in the last 24 hours.', 'handl-ai-connector-access-control' ) . '</p>';
 		} elseif ( 'ok' === $status ) {
@@ -288,13 +303,13 @@ final class Dashboard_Widget {
 					$calls
 				)
 			) . '</li>';
-			echo '<li>' . esc_html(
-				sprintf(
-					/* translators: %d: denied call count */
-					_n( '%d blocked call', '%d blocked calls', $denies, 'handl-ai-connector-access-control' ),
-					$denies
-				)
-			) . '</li>';
+			/* translators: %d: denied call count */
+			$denies_text = _n( '%d blocked call', '%d blocked calls', $denies, 'handl-ai-connector-access-control' );
+			if ( ! empty( $snapshot['sample'] ) ) {
+				/* translators: %d: denied call count, excluding sample data */
+				$denies_text = _n( '%d blocked call (sample data not counted)', '%d blocked calls (sample data not counted)', $denies, 'handl-ai-connector-access-control' );
+			}
+			echo '<li>' . esc_html( sprintf( $denies_text, $denies ) ) . '</li>';
 			echo '<li>' . esc_html(
 				sprintf(
 					/* translators: 1: blocked direct connections, 2: total direct connections detected */

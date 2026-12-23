@@ -88,6 +88,24 @@ final class OneStoryTest extends TestCase {
 		}
 	}
 
+	public function test_widget_with_logging_on_excludes_sample_rows(): void {
+		$policy = array( 'log_enabled' => true );
+		Demo_Mode::seed( self::NOW );
+		$html = $this->widget( $policy );
+		$this->assertStringContainsString( 'No AI activity in the last 24 hours (sample data not counted).', $html );
+		$this->assertStringNotContainsString( 'Top plugins', $html );
+
+		$log   = get_option( Plugin::LOG_OPTION_KEY, array() );
+		$log[] = $this->real_deny();
+		update_option( Plugin::LOG_OPTION_KEY, $log );
+		Dashboard_Widget::bust_cache();
+
+		$html = $this->widget( $policy );
+		$this->assertStringContainsString( '1 AI Client call</li>', $html );
+		$this->assertStringContainsString( '1 blocked call (sample data not counted)</li>', $html );
+		$this->assertSame( 'AI Access · 1 blocked today (sample data not counted)', $this->badge( $log ) );
+	}
+
 	public function test_widget_labels_clear_on_next_load_after_removing_sample_data(): void {
 		Demo_Mode::seed( self::NOW );
 		$html = $this->widget( array() );
@@ -110,7 +128,7 @@ final class OneStoryTest extends TestCase {
 			);
 		};
 		$this->assertTrue( Dashboard_Widget::is_setup_unfinished( $state( Onboarding::STATUS_ACTIVE ) ) );
-		$this->assertTrue( Dashboard_Widget::is_setup_unfinished( $state( Onboarding::STATUS_DISMISSED ) ) );
+		$this->assertFalse( Dashboard_Widget::is_setup_unfinished( $state( Onboarding::STATUS_DISMISSED ) ) );
 		$this->assertFalse( Dashboard_Widget::is_setup_unfinished( $state( Onboarding::STATUS_COMPLETE ) ) );
 		$this->assertFalse( Dashboard_Widget::is_setup_unfinished( $state( Onboarding::STATUS_INELIGIBLE, false ) ) );
 		$this->assertFalse( Dashboard_Widget::is_setup_unfinished( null ) );
