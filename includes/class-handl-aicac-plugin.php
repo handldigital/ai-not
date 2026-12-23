@@ -211,6 +211,7 @@ final class Plugin {
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-phrasebook.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prompter.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-toolbelt.php';
+		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prehistory.php';
 
 		Policy::instance()->init();
 		Latency::instance()->init();
@@ -343,6 +344,7 @@ final class Plugin {
 		Phrasebook::init();
 		Prompter::init();
 		Toolbelt::init();
+		Prehistory::init();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-cli.php';

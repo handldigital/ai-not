@@ -1347,4 +1347,5 @@ require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-quarantine.php';
 require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-phrasebook.php';
 require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prompter.php';
 require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-toolbelt.php';
+require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prehistory.php';
 require_once __DIR__ . '/stubs/namespace-filter-input.php';
