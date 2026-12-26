@@ -341,6 +341,30 @@ final class PrehistoryTest extends TestCase {
 		$this->assertStringContainsString( 'was read', $html );
 	}
 
+	public function test_single_crawler_headline_uses_singular(): void {
+		$log = '203.0.113.10 - - [03/Mar/2024:10:00:00 +0000] "GET /blog/hello HTTP/1.1" 200 1234 "-" "Mozilla/5.0 (compatible; GPTBot/1.0)"' . "\n"
+			. '203.0.113.11 - - [03/Mar/2024:11:00:00 +0000] "GET /about HTTP/1.1" 200 800 "-" "Mozilla/5.0 (compatible; GPTBot/1.0)"' . "\n";
+		$result = Prehistory::parse_content( $log );
+		$this->assertTrue( $result['ok'] );
+		$this->assertSame( 2, (int) $result['summary']['lines_matched'] );
+		$this->assertSame( 1, count( $result['summary']['crawlers'] ) );
+		$this->assertStringContainsString( '1 AI crawler made', $result['summary']['headline'] );
+		$this->assertStringNotContainsString( '1 AI crawlers', $result['summary']['headline'] );
+		$this->assertStringContainsString( 'GPTBot', $result['summary']['headline'] );
+
+		Prehistory::save_summary( $result['summary'] );
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+		$this->assertStringContainsString( '1 AI crawler made', $html );
+		$this->assertStringNotContainsString( '1 AI crawlers', $html );
+
+		$two = Prehistory::parse_content( $this->fixture_log() );
+		$this->assertTrue( $two['ok'] );
+		$this->assertSame( 2, count( $two['summary']['crawlers'] ) );
+		$this->assertStringContainsString( '2 AI crawlers made', $two['summary']['headline'] );
+	}
+
 	public function test_gzip_report_still_strips_ips_queries_and_raw_lines(): void {
 		$gz = gzencode( $this->fixture_log() );
 		$this->assertNotFalse( $gz );

@@ -690,7 +690,12 @@ final class Prehistory {
 		if ( '' !== $top_label && $top_hits > 0 ) {
 			return sprintf(
 				/* translators: 1: start date, 2: end date, 3: crawler count, 4: request count, 5: top crawler label, 6: top crawler hits */
-				__( 'Between %1$s and %2$s, %3$d AI crawlers made %4$s requests; %5$s alone fetched %6$s pages.', 'handl-ai-connector-access-control' ),
+				_n(
+					'Between %1$s and %2$s, %3$d AI crawler made %4$s requests; %5$s alone fetched %6$s pages.',
+					'Between %1$s and %2$s, %3$d AI crawlers made %4$s requests; %5$s alone fetched %6$s pages.',
+					$count,
+					'handl-ai-connector-access-control'
+				),
 				$from,
 				$to,
 				$count,
@@ -702,7 +707,12 @@ final class Prehistory {
 
 		return sprintf(
 			/* translators: 1: start date, 2: end date, 3: crawler count, 4: request count */
-			__( 'Between %1$s and %2$s, %3$d AI crawlers made %4$s requests.', 'handl-ai-connector-access-control' ),
+			_n(
+				'Between %1$s and %2$s, %3$d AI crawler made %4$s requests.',
+				'Between %1$s and %2$s, %3$d AI crawlers made %4$s requests.',
+				$count,
+				'handl-ai-connector-access-control'
+			),
 			$from,
 			$to,
 			$count,
