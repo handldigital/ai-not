@@ -42,6 +42,7 @@ final class VaultTest extends TestCase {
 		$actions = $GLOBALS['handl_aicac_test_added_actions'];
 
 		$this->assertContains( 'pre_update_option_' . Plugin::LOG_OPTION_KEY, $filters );
+		$this->assertContains( 'pre_add_option_' . Plugin::LOG_OPTION_KEY, $filters );
 		$this->assertContains( 'option_' . Plugin::LOG_OPTION_KEY, $filters );
 		$this->assertContains( 'pre_update_option_' . Plugin::OPTION_KEY, $filters );
 		$this->assertContains( 'handl_aicac_protections_settings', $actions );
@@ -60,6 +61,15 @@ final class VaultTest extends TestCase {
 		$this->assertTrue( Vault::is_envelope( $sealed[0]['prompt'] ) );
 		$this->assertSame( 'deny', $sealed[0]['decision'] );
 		$this->assertSame( 3, $sealed[0]['input_tokens'] );
+	}
+
+	public function test_first_insert_is_sealed(): void {
+		Vault::save_settings( array( 'enabled' => true ) );
+		$sealed = Vault::seal_on_add( array( $this->row( self::SECRET, self::DEMO ) ) );
+
+		$this->assertStringNotContainsString( self::SECRET, serialize( $sealed ) );
+		$this->assertTrue( Vault::is_envelope( $sealed[0]['prompt_preview'] ) );
+		$this->assertSame( self::SECRET, Vault::open_on_read( $sealed )[0]['prompt_preview'] );
 	}
 
 	public function test_admins_still_see_prompt_text_when_toggle_is_on(): void {

@@ -60,6 +60,7 @@ final class Vault {
 
 		$log_key = class_exists( Plugin::class, false ) ? Plugin::LOG_OPTION_KEY : 'handl_aicac_recent_calls';
 		add_filter( 'pre_update_option_' . $log_key, array( self::class, 'seal_on_write' ), 100, 2 );
+		add_filter( 'pre_add_option_' . $log_key, array( self::class, 'seal_on_add' ), 100, 1 );
 		add_filter( 'option_' . $log_key, array( self::class, 'open_on_read' ), 1, 1 );
 		add_action( 'handl_aicac_protections_settings', array( self::class, 'render_settings' ) );
 
@@ -194,6 +195,16 @@ final class Vault {
 	 * @param mixed $old   Stored log, still sealed.
 	 * @return mixed
 	 */
+	/**
+	 * First insert goes through add_option, which does not run pre_update_option.
+	 *
+	 * @param mixed $value New log.
+	 * @return mixed
+	 */
+	public static function seal_on_add( $value ) {
+		return self::seal_on_write( $value, array() );
+	}
+
 	public static function seal_on_write( $value, $old = null ) {
 		if ( ! is_array( $value ) ) {
 			return $value;
