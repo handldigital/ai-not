@@ -23,16 +23,18 @@ final class PrehistoryTest extends TestCase {
 		parent::setUp();
 		$GLOBALS['handl_aicac_test_options']          = array();
 		$GLOBALS['handl_aicac_test_current_user_can'] = true;
-		$_GET  = array();
-		$_POST = array();
+		$_GET   = array();
+		$_POST  = array();
+		$_FILES = array();
 		Prehistory::reset_for_tests();
 		Prehistory::set_test_now( self::NOW );
 		Botwatch::reset_for_tests();
 	}
 
 	protected function tearDown(): void {
-		$_GET  = array();
-		$_POST = array();
+		$_GET   = array();
+		$_POST  = array();
+		$_FILES = array();
 		Prehistory::reset_for_tests();
 		Botwatch::reset_for_tests();
 		$GLOBALS['handl_aicac_test_options'] = array();
@@ -209,6 +211,187 @@ final class PrehistoryTest extends TestCase {
 		Prehistory::render_page();
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'Before vs after', $html );
+	}
+
+	public function test_extensionless_access_log_is_selectable_and_parses(): void {
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+		$this->assertStringNotContainsString( 'accept=', $html );
+		$this->assertStringContainsString( 'up to 50 MB', $html );
+
+		$dir  = sys_get_temp_dir() . '/aicac-prehistory-' . uniqid( '', true );
+		$path = $dir . '/access_log';
+		mkdir( $dir );
+		file_put_contents( $path, $this->fixture_log() );
+
+		$result = Prehistory::parse_file( $path );
+		@unlink( $path );
+		@rmdir( $dir );
+
+		$this->assertTrue( $result['ok'] );
+		$this->assertSame( 5, (int) $result['summary']['lines_matched'] );
+		$this->assertSame( 3, (int) $result['summary']['crawlers']['gptbot']['hits'] );
+		$this->assertSame( 2, (int) $result['summary']['crawlers']['claudebot']['hits'] );
+	}
+
+	public function test_gzipped_combined_log_matches_uncompressed_counts(): void {
+		$plain = $this->fixture_log();
+		$gz    = gzencode( $plain );
+		$this->assertNotFalse( $gz );
+
+		$dir   = sys_get_temp_dir() . '/aicac-prehistory-' . uniqid( '', true );
+		$plain_path = $dir . '/access.log';
+		$gz_path    = $dir . '/access.log.gz';
+		mkdir( $dir );
+		file_put_contents( $plain_path, $plain );
+		file_put_contents( $gz_path, $gz );
+
+		$plain_result = Prehistory::parse_file( $plain_path );
+		$gz_result    = Prehistory::parse_file( $gz_path );
+		@unlink( $plain_path );
+		@unlink( $gz_path );
+		@rmdir( $dir );
+
+		$this->assertTrue( $plain_result['ok'] );
+		$this->assertTrue( $gz_result['ok'] );
+		$this->assertSame( (int) $plain_result['summary']['lines_matched'], (int) $gz_result['summary']['lines_matched'] );
+		$this->assertSame( (int) $plain_result['summary']['crawlers']['gptbot']['hits'], (int) $gz_result['summary']['crawlers']['gptbot']['hits'] );
+		$this->assertSame( (int) $plain_result['summary']['crawlers']['claudebot']['hits'], (int) $gz_result['summary']['crawlers']['claudebot']['hits'] );
+		$this->assertSame( $plain_result['summary']['top_paths'], $gz_result['summary']['top_paths'] );
+		$this->assertFalse( $gz_result['summary']['truncated'] );
+	}
+
+	public function test_label_uses_smaller_server_upload_limit(): void {
+		Prehistory::set_test_server_upload_limit( 8 * 1048576 );
+
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+
+		$this->assertStringContainsString( 'up to 8 MB', $html );
+		$this->assertStringNotContainsString( 'up to 50 MB', $html );
+		$this->assertSame( 8 * 1048576, Prehistory::effective_upload_limit() );
+	}
+
+	public function test_oversize_upload_shows_limit_and_keeps_saved_report(): void {
+		$parsed = Prehistory::parse_content( $this->fixture_log() );
+		$this->assertTrue( $parsed['ok'] );
+		Prehistory::save_summary( $parsed['summary'] );
+		$before = Prehistory::get_summary();
+		$this->assertNotNull( $before );
+
+		Prehistory::set_test_server_upload_limit( 8 * 1048576 );
+		$_FILES[ Prehistory::FILE_FIELD ] = array(
+			'name'     => 'access_log',
+			'type'     => 'application/octet-stream',
+			'tmp_name' => '',
+			'error'    => UPLOAD_ERR_INI_SIZE,
+			'size'     => 10 * 1048576,
+		);
+
+		Prehistory::handle_upload();
+
+		$after = Prehistory::get_summary();
+		$this->assertNotNull( $after );
+		$this->assertSame( $before['headline'], $after['headline'] );
+		$this->assertSame( (int) $before['lines_matched'], (int) $after['lines_matched'] );
+
+		$_GET['prehistory_error'] = 'too_large';
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+		$this->assertStringContainsString( 'larger than this site allows (8 MB)', $html );
+		$this->assertStringContainsString( 'gzipped log', $html );
+		$this->assertStringContainsString( (string) $before['headline'], $html );
+	}
+
+	public function test_gzip_bomb_stops_at_cap_and_shows_truncation_notice(): void {
+		$line = '203.0.113.10 - - [03/Mar/2024:10:00:00 +0000] "GET /page HTTP/1.1" 200 100 "-" "Mozilla/5.0 (compatible; GPTBot/1.0)"' . "\n";
+		$cap  = 800;
+		Prehistory::set_test_max_bytes( $cap );
+
+		$plain = '';
+		while ( strlen( $plain ) <= $cap ) {
+			$plain .= $line;
+		}
+		$gz = gzencode( $plain );
+		$this->assertNotFalse( $gz );
+		$this->assertLessThan( strlen( $plain ), strlen( $gz ) );
+
+		$dir  = sys_get_temp_dir() . '/aicac-prehistory-' . uniqid( '', true );
+		$path = $dir . '/bomb.log.gz';
+		mkdir( $dir );
+		file_put_contents( $path, $gz );
+
+		$result = Prehistory::parse_file( $path );
+		@unlink( $path );
+		@rmdir( $dir );
+
+		$this->assertTrue( $result['ok'] );
+		$this->assertTrue( $result['summary']['truncated'] );
+		$this->assertLessThanOrEqual( $cap, (int) $result['summary']['bytes_read'] );
+		$this->assertGreaterThan( 0, (int) $result['summary']['lines_matched'] );
+
+		Prehistory::save_summary( $result['summary'] );
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+		$this->assertStringContainsString( 'Only the first', $html );
+		$this->assertStringContainsString( 'was read', $html );
+	}
+
+	public function test_single_crawler_headline_uses_singular(): void {
+		$log = '203.0.113.10 - - [03/Mar/2024:10:00:00 +0000] "GET /blog/hello HTTP/1.1" 200 1234 "-" "Mozilla/5.0 (compatible; GPTBot/1.0)"' . "\n"
+			. '203.0.113.11 - - [03/Mar/2024:11:00:00 +0000] "GET /about HTTP/1.1" 200 800 "-" "Mozilla/5.0 (compatible; GPTBot/1.0)"' . "\n";
+		$result = Prehistory::parse_content( $log );
+		$this->assertTrue( $result['ok'] );
+		$this->assertSame( 2, (int) $result['summary']['lines_matched'] );
+		$this->assertSame( 1, count( $result['summary']['crawlers'] ) );
+		$this->assertStringContainsString( '1 AI crawler made', $result['summary']['headline'] );
+		$this->assertStringNotContainsString( '1 AI crawlers', $result['summary']['headline'] );
+		$this->assertStringContainsString( 'GPTBot', $result['summary']['headline'] );
+
+		Prehistory::save_summary( $result['summary'] );
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+		$this->assertStringContainsString( '1 AI crawler made', $html );
+		$this->assertStringNotContainsString( '1 AI crawlers', $html );
+
+		$two = Prehistory::parse_content( $this->fixture_log() );
+		$this->assertTrue( $two['ok'] );
+		$this->assertSame( 2, count( $two['summary']['crawlers'] ) );
+		$this->assertStringContainsString( '2 AI crawlers made', $two['summary']['headline'] );
+	}
+
+	public function test_gzip_report_still_strips_ips_queries_and_raw_lines(): void {
+		$gz = gzencode( $this->fixture_log() );
+		$this->assertNotFalse( $gz );
+
+		$dir  = sys_get_temp_dir() . '/aicac-prehistory-' . uniqid( '', true );
+		$path = $dir . '/access.log.gz';
+		mkdir( $dir );
+		file_put_contents( $path, $gz );
+
+		$result = Prehistory::parse_file( $path );
+		@unlink( $path );
+		@rmdir( $dir );
+
+		$this->assertTrue( $result['ok'] );
+		Prehistory::save_summary( $result['summary'] );
+
+		$blob = wp_json_encode( get_option( Prehistory::OPTION ) );
+		$this->assertStringNotContainsString( '203.0.113', $blob );
+		$this->assertStringNotContainsString( 'token=abc', $blob );
+		$this->assertStringNotContainsString( 'Chrome/120.0', $blob );
+
+		ob_start();
+		Prehistory::render_page();
+		$html = (string) ob_get_clean();
+		$this->assertStringNotContainsString( '203.0.113', $html );
+		$this->assertStringNotContainsString( 'token=abc', $html );
+		$this->assertStringContainsString( '/secret', $html );
 	}
 
 	private function fixture_log(): string {
