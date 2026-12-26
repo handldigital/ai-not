@@ -1,0 +1,5 @@
+secret_in_raw_option=no
+raw_bytes=563
+has_envelope=yes
+
+a:1:{i:0;a:9:{s:2:"ts";i:1798267482;s:6:"plugin";s:39:"sample-seo-writer/sample-seo-writer.php";s:11:"plugin_name";s:17:"Sample SEO Writer";s:8:"decision";s:4:"deny";s:8:"provider";s:6:"openai";s:5:"model";s:11:"gpt-4o-mini";s:12:"input_tokens";i:12;s:13:"output_tokens";i:0;s:14:"prompt_preview";a:5:{s:5:"vault";i:1;s:3:"alg";s:9:"secretbox";s:1:"k";s:64:"e12ab4c5f3f04ec0143397ffdb957c35fe78a5eb02cb5f8d68a06b8445a584f5";s:1:"n";s:32:"AtA7gq7vJsLFF46GyiSK3eGohY2Hpxkt";s:1:"c";s:72:"zjxTEsIsq1dhckqNUUNE7SxWPBsU4J9XS9wadnqoKD/YzVxmuUq48baFK8AqZ4u4kus9XA==";}}}
