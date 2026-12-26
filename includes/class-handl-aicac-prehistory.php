@@ -1,11 +1,12 @@
 <?php
 /**
- * AICAC-PREHISTORY (#510): one-shot "before AICAC" report from an uploaded
- * server access log (Apache/nginx combined format).
+ * AICAC-PREHISTORY (#510) / AICAC-DOORWAY (#529): one-shot "before AICAC"
+ * report from an uploaded server access log (Apache/nginx combined format).
  *
  * Aggregates only. Raw log lines, IPs, and query strings are never stored,
  * logged, or re-echoed. Reuses Botwatch::match_ua / roster read-only.
  * Own submenu + own option. README-FREE. Zero admin.php / botwatch.php edits.
+ * Accepts real server log names and gzip; upload cap is min(50 MB, PHP limit).
  *
  * @package HandL_AICAC
  */
@@ -54,6 +55,9 @@ final class Prehistory {
 	/** @var int|null Override MAX_BYTES in tests. */
 	private static $test_max_bytes = null;
 
+	/** @var int|null Override wp_max_upload_size() in tests. */
+	private static $test_server_upload_limit = null;
+
 	public static function init(): void {
 		if ( self::$registered ) {
 			return;
@@ -68,8 +72,9 @@ final class Prehistory {
 		self::$registered           = false;
 		self::$test_now             = null;
 		self::$test_upload_path     = null;
-		self::$test_botwatch_ledger = null;
-		self::$test_max_bytes       = null;
+		self::$test_botwatch_ledger     = null;
+		self::$test_max_bytes           = null;
+		self::$test_server_upload_limit = null;
 	}
 
 	public static function set_test_now( ?int $now ): void {
@@ -91,8 +96,56 @@ final class Prehistory {
 		self::$test_max_bytes = null === $bytes ? null : max( 1, $bytes );
 	}
 
+	public static function set_test_server_upload_limit( ?int $bytes ): void {
+		self::$test_server_upload_limit = null === $bytes ? null : max( 1, $bytes );
+	}
+
 	public static function max_bytes(): int {
 		return null !== self::$test_max_bytes ? (int) self::$test_max_bytes : self::MAX_BYTES;
+	}
+
+	/**
+	 * PHP / WordPress upload ceiling in bytes, or 0 when unknown.
+	 */
+	public static function server_upload_limit(): int {
+		if ( null !== self::$test_server_upload_limit ) {
+			return (int) self::$test_server_upload_limit;
+		}
+		if ( function_exists( 'wp_max_upload_size' ) ) {
+			return max( 0, (int) wp_max_upload_size() );
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Smaller of the 50 MB product cap and the server upload limit.
+	 */
+	public static function effective_upload_limit(): int {
+		$product = self::max_bytes();
+		$server  = self::server_upload_limit();
+		if ( $server > 0 ) {
+			return min( $product, $server );
+		}
+
+		return $product;
+	}
+
+	public static function format_limit_label( int $bytes ): string {
+		if ( function_exists( 'size_format' ) ) {
+			$formatted = size_format( $bytes, 0 );
+			if ( is_string( $formatted ) && '' !== $formatted ) {
+				return $formatted;
+			}
+		}
+		if ( $bytes >= 1048576 && 0 === $bytes % 1048576 ) {
+			return (string) (int) ( $bytes / 1048576 ) . ' MB';
+		}
+		if ( $bytes >= 1024 && 0 === $bytes % 1024 ) {
+			return (string) (int) ( $bytes / 1024 ) . ' KB';
+		}
+
+		return (string) $bytes . ' B';
 	}
 
 	public static function now(): int {
@@ -415,8 +468,9 @@ final class Prehistory {
 			);
 		}
 
-		$size = @filesize( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		$size = false === $size ? 0 : (int) $size;
+		if ( self::file_is_gzip( $path ) ) {
+			return self::parse_gzip_file( $path );
+		}
 
 		$fh = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( false === $fh ) {
@@ -426,41 +480,104 @@ final class Prehistory {
 			);
 		}
 
-		$cap   = self::max_bytes();
-		$chunk = fread( $fh, min( 8192, $cap ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
-		if ( false === $chunk ) {
-			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-			return array(
-				'ok'    => false,
-				'error' => 'upload_failed',
-			);
+		$cap     = self::max_bytes();
+		$content = '';
+		while ( strlen( $content ) < $cap ) {
+			$need  = min( 8192, $cap - strlen( $content ) );
+			$chunk = fread( $fh, $need ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+			if ( false === $chunk ) {
+				fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+				return array(
+					'ok'    => false,
+					'error' => 'upload_failed',
+				);
+			}
+			if ( '' === $chunk ) {
+				break;
+			}
+			if ( false !== strpos( $chunk, "\0" ) ) {
+				fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+				return array(
+					'ok'    => false,
+					'error' => 'binary',
+				);
+			}
+			$content .= $chunk;
 		}
-		if ( false !== strpos( $chunk, "\0" ) ) {
-			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+		$truncated = false;
+		if ( strlen( $content ) >= $cap ) {
+			$extra     = fread( $fh, 1 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+			$truncated = is_string( $extra ) && '' !== $extra;
+		}
+		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+		return self::parse_content( $content, $truncated, strlen( $content ) );
+	}
+
+	private static function file_is_gzip( string $path ): bool {
+		$fh = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+		if ( false === $fh ) {
+			return false;
+		}
+		$magic = fread( $fh, 2 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+		return is_string( $magic ) && "\x1f\x8b" === $magic;
+	}
+
+	/**
+	 * Stream-decompress a gzip log. Cap applies to uncompressed bytes read.
+	 *
+	 * @return array{ok:bool,error?:string,summary?:array<string,mixed>}
+	 */
+	private static function parse_gzip_file( string $path ): array {
+		if ( ! function_exists( 'gzopen' ) || ! function_exists( 'gzread' ) ) {
 			return array(
 				'ok'    => false,
 				'error' => 'binary',
 			);
 		}
 
-		$remaining = $cap - strlen( $chunk );
-		$content   = $chunk;
-		if ( $remaining > 0 ) {
-			$more = fread( $fh, $remaining ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
-			if ( is_string( $more ) && '' !== $more ) {
-				if ( false !== strpos( $more, "\0" ) ) {
-					fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-					return array(
-						'ok'    => false,
-						'error' => 'binary',
-					);
-				}
-				$content .= $more;
-			}
+		$fh = gzopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_gzopen
+		if ( false === $fh ) {
+			return array(
+				'ok'    => false,
+				'error' => 'binary',
+			);
 		}
-		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
-		$truncated = $size > $cap;
+		$cap     = self::max_bytes();
+		$content = '';
+		while ( strlen( $content ) < $cap ) {
+			$need  = min( 8192, $cap - strlen( $content ) );
+			$chunk = gzread( $fh, $need ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_gzread
+			if ( false === $chunk ) {
+				gzclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_gzclose
+				return array(
+					'ok'    => false,
+					'error' => 'upload_failed',
+				);
+			}
+			if ( '' === $chunk ) {
+				break;
+			}
+			if ( false !== strpos( $chunk, "\0" ) ) {
+				gzclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_gzclose
+				return array(
+					'ok'    => false,
+					'error' => 'binary',
+				);
+			}
+			$content .= $chunk;
+		}
+
+		$truncated = false;
+		if ( strlen( $content ) >= $cap ) {
+			$extra     = gzread( $fh, 1 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_gzread
+			$truncated = is_string( $extra ) && '' !== $extra;
+		}
+		gzclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_gzclose
 
 		return self::parse_content( $content, $truncated, strlen( $content ) );
 	}
@@ -689,6 +806,13 @@ final class Prehistory {
 			check_admin_referer( self::ACTION_UPLOAD );
 		}
 
+		$reject = self::rejected_upload_code();
+		if ( null !== $reject ) {
+			self::redirect_with( 'error', $reject );
+
+			return;
+		}
+
 		$path = self::resolve_upload_path();
 		if ( null === $path ) {
 			self::redirect_with( 'error', 'upload_failed' );
@@ -719,6 +843,44 @@ final class Prehistory {
 		}
 		self::delete_summary();
 		self::redirect_with( 'ok', 'deleted' );
+	}
+
+	/**
+	 * Size / missing-file rejection before the tmp path is read.
+	 *
+	 * @return string|null Error code, or null when the upload looks usable.
+	 */
+	private static function rejected_upload_code(): ?string {
+		if ( null !== self::$test_upload_path && '' !== self::$test_upload_path ) {
+			return null;
+		}
+
+		$limit = self::effective_upload_limit();
+
+		if ( empty( $_FILES[ self::FILE_FIELD ] ) || ! is_array( $_FILES[ self::FILE_FIELD ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$posted = isset( $_SERVER['CONTENT_LENGTH'] ) ? (int) $_SERVER['CONTENT_LENGTH'] : 0;
+			if ( $limit > 0 && $posted > $limit ) {
+				return 'too_large';
+			}
+
+			return 'upload_failed';
+		}
+
+		$file = $_FILES[ self::FILE_FIELD ]; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$err  = isset( $file['error'] ) ? (int) $file['error'] : 0;
+		if ( UPLOAD_ERR_INI_SIZE === $err || UPLOAD_ERR_FORM_SIZE === $err ) {
+			return 'too_large';
+		}
+		if ( UPLOAD_ERR_OK !== $err ) {
+			return 'upload_failed';
+		}
+
+		$size = isset( $file['size'] ) ? (int) $file['size'] : 0;
+		if ( $limit > 0 && $size > $limit ) {
+			return 'too_large';
+		}
+
+		return null;
 	}
 
 	/**
@@ -805,11 +967,17 @@ final class Prehistory {
 		$ok    = isset( $_GET['prehistory_ok'] ) ? sanitize_key( (string) wp_unslash( $_GET['prehistory_ok'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		if ( '' !== $error ) {
-			$map = array(
+			$limit_label = self::format_limit_label( self::effective_upload_limit() );
+			$map         = array(
 				'empty'         => __( 'That file was empty. Upload a combined-format access log and try again.', 'handl-ai-connector-access-control' ),
 				'binary'        => __( 'That file does not look like a text access log. Upload a plain Apache or nginx combined log.', 'handl-ai-connector-access-control' ),
 				'garbage'       => __( 'No combined-format lines were found. Upload an Apache or nginx access log and try again.', 'handl-ai-connector-access-control' ),
 				'upload_failed' => __( 'The log could not be read. Choose the file again and retry.', 'handl-ai-connector-access-control' ),
+				'too_large'     => sprintf(
+					/* translators: %s: upload size limit, e.g. 8 MB */
+					__( 'That file is larger than this site allows (%s). Upload a smaller file, or a gzipped log that fits under that limit.', 'handl-ai-connector-access-control' ),
+					$limit_label
+				),
 			);
 			$msg = $map[ $error ] ?? $map['garbage'];
 			echo '<div class="notice notice-error"><p>' . esc_html( $msg ) . '</p></div>';
@@ -829,8 +997,15 @@ final class Prehistory {
 		if ( function_exists( 'wp_nonce_field' ) ) {
 			wp_nonce_field( self::ACTION_UPLOAD );
 		}
-		echo '<p><label for="handl-aicac-prehistory-log">' . esc_html__( 'Access log (combined format, up to 50 MB)', 'handl-ai-connector-access-control' ) . '</label><br />';
-		echo '<input type="file" id="handl-aicac-prehistory-log" name="' . esc_attr( self::FILE_FIELD ) . '" accept=".log,.txt,text/plain" /></p>';
+		$limit_label = self::format_limit_label( self::effective_upload_limit() );
+		echo '<p><label for="handl-aicac-prehistory-log">' . esc_html(
+			sprintf(
+				/* translators: %s: upload size limit, e.g. 8 MB */
+				__( 'Access log (combined format, up to %s)', 'handl-ai-connector-access-control' ),
+				$limit_label
+			)
+		) . '</label><br />';
+		echo '<input type="file" id="handl-aicac-prehistory-log" name="' . esc_attr( self::FILE_FIELD ) . '" /></p>';
 		echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Build report', 'handl-ai-connector-access-control' ) . '</button></p>';
 		echo '</form>';
 	}
@@ -855,7 +1030,15 @@ final class Prehistory {
 			echo '<p><strong>' . esc_html( (string) $summary['headline'] ) . '</strong></p>';
 		}
 		if ( ! empty( $summary['truncated'] ) ) {
-			echo '<p class="description">' . esc_html__( 'The uploaded file was larger than 50 MB. Only the first 50 MB was read.', 'handl-ai-connector-access-control' ) . '</p>';
+			$read_label = self::format_limit_label( self::max_bytes() );
+			echo '<p class="description">' . esc_html(
+				sprintf(
+					/* translators: %s: bytes read cap, e.g. 50 MB */
+					__( 'The uploaded file was larger than %s. Only the first %s was read.', 'handl-ai-connector-access-control' ),
+					$read_label,
+					$read_label
+				)
+			) . '</p>';
 		}
 
 		$crawlers = isset( $summary['crawlers'] ) && is_array( $summary['crawlers'] ) ? $summary['crawlers'] : array();
