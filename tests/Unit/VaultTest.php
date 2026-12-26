@@ -87,23 +87,30 @@ final class VaultTest extends TestCase {
 		$this->assertStringNotContainsString( self::SECRET, serialize( $opened ) );
 	}
 
-	public function test_toggle_off_keeps_sealed_rows_and_stores_new_rows_plaintext(): void {
+	public function test_toggle_off_reads_old_rows_and_stores_new_rows_plaintext(): void {
 		Vault::save_settings( array( 'enabled' => true ) );
 		$sealed = Vault::seal_on_write( array( $this->row( self::SECRET, self::DEMO ) ), array() );
 		Vault::save_settings( array( 'enabled' => false ) );
 
 		$opened = Vault::open_on_read( $sealed );
-		$this->assertSame( Vault::SEALED, $opened[0]['prompt_preview'] );
+		$this->assertSame( self::SECRET, $opened[0]['prompt_preview'] );
+		$this->assertSame( self::DEMO, $opened[0]['prompt'] );
 
-		$fresh = $this->row( 'brand new plaintext prompt', 'brand new demo prompt' );
+		$fresh       = $this->row( 'brand new plaintext prompt', 'brand new demo prompt' );
 		$fresh['ts'] = 99;
-		$written = Vault::seal_on_write( array( $opened[0], $fresh ), $sealed );
+		$written     = Vault::seal_on_write( array( $opened[0], $fresh ), $sealed );
 
 		$this->assertTrue( Vault::is_envelope( $written[0]['prompt_preview'] ) );
 		$this->assertSame( $sealed[0]['prompt_preview'], $written[0]['prompt_preview'] );
 		$this->assertSame( 'brand new plaintext prompt', $written[1]['prompt_preview'] );
 		$this->assertSame( 'brand new demo prompt', $written[1]['prompt'] );
 		$this->assertStringNotContainsString( self::SECRET, serialize( $written[0] ) );
+
+		Vault::force_key_material_for_tests( 'rotated-after-hack' );
+		$locked = Vault::open_on_read( $sealed );
+		$this->assertSame( Vault::SEALED, $locked[0]['prompt_preview'] );
+		$this->assertSame( Vault::SEALED, $locked[0]['prompt'] );
+		$this->assertSame( 'deny', $locked[0]['decision'] );
 	}
 
 	public function test_export_does_not_fatal_on_a_sealed_row(): void {

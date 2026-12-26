@@ -224,6 +224,8 @@ final class Vault {
 
 	/**
 	 * option_handl_aicac_recent_calls. Always returns strings for sealed fields.
+	 * Off means stop sealing new rows. Older rows still open while the salts match.
+	 * "Sealed" is only for a decrypt failure, such as a salt change.
 	 *
 	 * @param mixed $value Stored log.
 	 * @return mixed
@@ -232,7 +234,6 @@ final class Vault {
 		if ( ! is_array( $value ) ) {
 			return $value;
 		}
-		$enabled = self::is_enabled();
 		foreach ( $value as $key => $row ) {
 			if ( ! is_array( $row ) ) {
 				continue;
@@ -241,7 +242,7 @@ final class Vault {
 				if ( ! isset( $row[ $field ] ) || ! self::is_envelope( $row[ $field ] ) ) {
 					continue;
 				}
-				$plain = $enabled ? self::decrypt_envelope( $row[ $field ] ) : null;
+				$plain         = self::decrypt_envelope( $row[ $field ] );
 				$row[ $field ] = ( null === $plain ) ? self::placeholder() : $plain;
 			}
 			$value[ $key ] = $row;
@@ -262,7 +263,7 @@ final class Vault {
 	}
 
 	public static function placeholder(): string {
-		return __( self::SEALED, 'handl-ai-connector-access-control' );
+		return __( 'Sealed', 'handl-ai-connector-access-control' );
 	}
 
 	/**
