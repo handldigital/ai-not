@@ -1,0 +1,66 @@
+{
+  "mode": "limit8",
+  "base": "http://127.0.0.1:9421",
+  "sha": "80116a464bbae8ea08af776e5ab4321365c0e750",
+  "shots": {
+    "empty": {
+      "url": "http://127.0.0.1:9421/wp-admin/admin.php?page=handl-aicac-prehistory",
+      "counts": {
+        "gpt": null,
+        "claude": null,
+        "label": "Access log (combined format, up to 8 MB)",
+        "oversize": false,
+        "trunc": false,
+        "hasHeadline": false
+      }
+    },
+    "label": {
+      "counts": {
+        "gpt": null,
+        "claude": null,
+        "label": "Access log (combined format, up to 8 MB)",
+        "oversize": false,
+        "trunc": false,
+        "hasHeadline": false
+      }
+    },
+    "saved": {
+      "counts": {
+        "gpt": "3",
+        "claude": "2",
+        "label": "Access log (combined format, up to 8 MB)",
+        "oversize": false,
+        "trunc": false,
+        "hasHeadline": true
+      },
+      "headline": "Between Mar 3, 2024 and Mar 5, 2024, 2 AI crawlers made 5 requests; GPTBot alone fetched 3 pages."
+    },
+    "oversize": {
+      "counts": {
+        "gpt": "3",
+        "claude": "2",
+        "label": "Access log (combined format, up to 8 MB)",
+        "oversize": true,
+        "trunc": false,
+        "hasHeadline": true
+      },
+      "headline": "Between Mar 3, 2024 and Mar 5, 2024, 2 AI crawlers made 5 requests; GPTBot alone fetched 3 pages.",
+      "url": "http://127.0.0.1:9421/wp-admin/admin.php?page=handl-aicac-prehistory&prehistory_error=too_large"
+    }
+  },
+  "pin": {
+    "pinnedLink": 1,
+    "menuHasBefore": 0
+  },
+  "inputMeta": {
+    "accept": null,
+    "outerHTML": "<input type=\"file\" id=\"handl-aicac-prehistory-log\" name=\"handl_aicac_prehistory_log\">",
+    "name": "handl_aicac_prehistory_log",
+    "type": "file"
+  },
+  "siteHealthHasUpload": false,
+  "iniFromHealth": {
+    "upload": null,
+    "post": null
+  }
+}

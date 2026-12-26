@@ -1,0 +1,25 @@
+{
+    "generated_at": 1798267208,
+    "truncated": true,
+    "bytes_read": 52428800,
+    "lines_scanned": 419431,
+    "lines_matched": 419430,
+    "range_start": 1709460000,
+    "range_end": 1709460000,
+    "crawlers": {
+        "gptbot": {
+            "id": "gptbot",
+            "label": "GPTBot",
+            "hits": 419430,
+            "first_seen": 1709460000,
+            "last_seen": 1709460000
+        }
+    },
+    "top_paths": [
+        {
+            "path": "/blog/hello",
+            "hits": 419430
+        }
+    ],
+    "headline": "Between Mar 3, 2024 and Mar 3, 2024, 1 AI crawlers made 419,430 requests; GPTBot alone fetched 419,430 pages."
+}
