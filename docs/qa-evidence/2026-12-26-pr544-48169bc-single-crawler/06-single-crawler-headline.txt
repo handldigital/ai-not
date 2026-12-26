@@ -1,0 +1,98 @@
+Skip to main content
+Skip to toolbar
+Dashboard
+Home
+Updates
+Posts
+All Posts
+Add Post
+Categories
+Tags
+Media
+Library
+Add Media File
+Pages
+All Pages
+Add Page
+Comments
+Appearance
+Themes
+Add Theme
+Editor
+Fonts
+Plugins
+Installed Plugins
+Add Plugin
+Users
+All Users
+Add User
+Profile
+Tools
+Available Tools
+Import
+Export
+Site Health
+Export Personal Data
+Erase Personal Data
+Theme File Editor
+Plugin File Editor
+Settings
+General
+Connectors
+Writing
+Reading
+Discussion
+Media
+Permalinks
+Privacy
+AI Access Control
+Dashboard
+Rules
+Protections
+Activity
+Insights
+Policy Tools
+Alerts & Settings
+More tools
+Before AI Not
+Collapse Menu
+About WordPress
+My WordPress Website
+⌘K
+Open command palette
+0
+0 Comments in moderation
+New
+AI Access · 0 blocked today
+admin
+mounted SHA 48169bc21c0b4c3831ccbd49b7399d2afef01314
+Before AI Not
+
+Preview with sample data
+
+Before-install report saved. Only counts, dates, and paths were kept.
+
+Dismiss this notice.
+
+Upload a server access log from before AI Not was installed. Only AI-crawler counts, dates, and paths are kept. IP addresses and query strings are discarded while the file is read.
+
+Access log (combined format, up to 50 MB)
+
+
+Build report
+
+Saved report
+
+Between Mar 3, 2024 and Mar 4, 2024, 1 AI crawler made 3 requests; GPTBot alone fetched 3 pages.
+
+Crawler	Hits	First seen	Last seen
+GPTBot	3	Mar 3, 2024	Mar 4, 2024
+Top requested paths
+/blog/hello — 2
+/about — 1
+
+Delete saved report
+
+Thank you for creating with WordPress.
+
+Version 7.2
