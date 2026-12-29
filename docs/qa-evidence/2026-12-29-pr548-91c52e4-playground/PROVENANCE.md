@@ -1,0 +1,50 @@
+# PR548 / #542 Key amnesia: exact-SHA pack
+
+Dev evidence for QA to verify. Not a QA verdict.
+
+- Exact SHA: `91c52e49bc3847f1967c94e90d14cb1fb099224f`
+- PR: https://github.com/handldigital/ai-not/pull/548
+- When: 2026-12-29 01:56 America/Chicago
+- Site: local Playground CLI 3.1.68, PHP 8.3, WordPress 7.2, one worker. This SHA mounted as `handl-ai-connector-access-control`. Not handl-sandbox. The live plugin checkout was not touched.
+- Salt change: `defineWpConfigConsts`, method `define-before-run`. The call returned on the server pool. Confirmed `AUTH_KEY` equaled the rotated value before the notice shot, then the original value before the restore shot. Not a mu-plugin salt filter.
+- The black bar is `git rev-parse HEAD` of the mounted worktree. Viewport 1440x900. The bar adds 36px.
+
+## What each file shows
+
+| File | Proof |
+|---|---|
+| `01-custody-stored-no-notice.png` | Key stored. Screen shows `Stored key ••••52e4`. No salt notice. |
+| `03-notice-after-auth-key.png` | After `AUTH_KEY` change. Notice: "Security keys changed. Stored AI provider keys cannot be read." Link: "Enter them again on Key custody." The stored row is still there. |
+| `04-activity-first-load.png` | Activity, first load. One row, `2026-12-29 07:55:20`, decision Deny. "Showing 1 of 1 entries". |
+| `05-activity-second-load.png` | Same row on a second load. Still 1 of 1. Direct count of `reason=key_amnesia` rows was 1 after both loads (`results.json`). |
+| `06-restored-notice-gone.png` | Original `AUTH_KEY` restored. Notice gone. `Stored key ••••52e4` still shown. |
+| `07-key-readable.png` | Decrypt succeeds. `readable=true`, `row_present=true`, `plain_len=33`, `check=ok`. Raw vault bytes match the pre-rotation option. Full key is not printed. |
+| `08-reenter-notice-cleared.png` | `AUTH_KEY` changed again, key re-entered. Notice gone. Stored row remains. |
+| `08b-reenter-proof.png` | Check rewritten. `plain_len=31`, which matches the replacement and not the first key (33). |
+| `09-no-keys-no-notice.png` | Vault and check deleted, then `AUTH_KEY` changed. No salt notice. |
+| `02-vault-grep-before-after.png`, `grep-before.txt`, `grep-after.txt` | Raw `handl_aicac_key_custody_vault` from the options table, not `get_option`. 247 bytes before and after an untouched save. Identical, including `updated_at`. |
+
+## Method
+
+Foyer was set to full for the run. WordPress 7.2 simple mode removes the Key custody submenu, and `admin.php` then dies with "The requested page does not exist." That is not a product change in this PR.
+
+An evidence-only plugin, not in PR548, granted `handl_aicac_view` so the screen would register. It is not in this pack.
+
+The blue "Preview with sample data" box on the custody shots is the existing demo-mode call to action. It is not the salt notice.
+
+The Activity cell prefixes the sentence with "Blocked by HandL:" because the existing denial-reason formatter treats an unknown string as a code. The sentence is in the cell. This PR does not change that formatter.
+
+A later salt failure, after the original salt was restored, writes a second Activity row. The once-across-two-loads proof is `04` and `05`, taken before that second failure. Restoring a healthy check clears the logged flag so a later failure can be recorded again.
+
+## Known gap, not fixed
+
+A site whose salts changed before this code ever sealed a check cannot be told apart from a corrupt row. It gets no notice. An absent check is not treated as amnesia.
+
+## Copy still unsigned
+
+- Security keys changed. Stored AI provider keys cannot be read.
+- Enter them again on Key custody.
+
+## AC6
+
+Corrupt-entry behavior is `tests/Unit/KeyAmnesiaTest.php` `test_corrupt_entry_stays_on_the_empty_path_without_the_salt_notice`. It is not a salt change, so it is not in this Playground run.

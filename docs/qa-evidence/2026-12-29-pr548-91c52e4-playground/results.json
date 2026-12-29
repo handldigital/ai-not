@@ -1,0 +1,94 @@
+{
+  "sha": "91c52e49bc3847f1967c94e90d14cb1fb099224f",
+  "originalAuthKeyLength": 27,
+  "constMethod": "defineWpConfigConsts define-before-run",
+  "activityCounts": [
+    2,
+    2
+  ],
+  "notes": [
+    {
+      "step": "stored",
+      "url": "/wp-admin/admin.php?page=handl-aicac-key-custody",
+      "h1": "Key custody",
+      "notices": [
+        "Preview with sample data",
+        "Key custody settings saved. Dismiss this notice."
+      ],
+      "amnesia": false,
+      "amnesiaText": "",
+      "php": false,
+      "reasonCount": 0
+    },
+    {
+      "step": "ac5",
+      "identical": true,
+      "beforeLen": 247,
+      "afterLen": 247
+    },
+    {
+      "step": "salt-notice",
+      "url": "/wp-admin/admin.php?page=handl-aicac-key-custody",
+      "h1": "Key custody",
+      "notices": [
+        "Preview with sample data",
+        "Security keys changed. Stored AI provider keys cannot be read. Enter them again on Key custody."
+      ],
+      "amnesia": true,
+      "amnesiaText": "Security keys changed. Stored AI provider keys cannot be read. Enter them again on Key custody.",
+      "php": false,
+      "reasonCount": 1
+    },
+    {
+      "step": "04-activity-first-load",
+      "url": "/wp-admin/admin.php?page=handl-aicac-activity",
+      "reasonCount": 2,
+      "php": false,
+      "h1": "HandL AI Access",
+      "logRows": 1
+    },
+    {
+      "step": "05-activity-second-load",
+      "url": "/wp-admin/admin.php?page=handl-aicac-activity",
+      "reasonCount": 2,
+      "php": false,
+      "h1": "HandL AI Access",
+      "logRows": 1
+    },
+    {
+      "step": "restored",
+      "amnesia": false,
+      "proof": {
+        "check": "ok",
+        "suffix": "52e4",
+        "plain_tail": "52e4",
+        "plain_len": 33,
+        "readable": true,
+        "row_present": true,
+        "auth_defined": true
+      },
+      "vaultUnchanged": true
+    },
+    {
+      "step": "reenter",
+      "amnesia": false,
+      "proof": {
+        "check": "ok",
+        "suffix": "52e4",
+        "plain_tail": "52e4",
+        "plain_len": 31,
+        "readable": true,
+        "row_present": true,
+        "auth_defined": true
+      }
+    },
+    {
+      "step": "no-keys",
+      "amnesia": false,
+      "notices": [
+        "Preview with sample data"
+      ],
+      "h1": "Key custody"
+    }
+  ]
+}
