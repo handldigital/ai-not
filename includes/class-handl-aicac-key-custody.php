@@ -28,6 +28,15 @@ final class Key_Custody {
 
 	public const VAULT_OPTION = 'handl_aicac_key_custody_vault';
 
+	/**
+	 * Sibling of the vault. Holds an encrypted known constant, not key material.
+	 * Kept in this class so salt detection does not wait on Vault::check_value().
+	 */
+	public const CHECK_OPTION = 'handl_aicac_key_custody_check';
+
+	/** Known plaintext sealed beside the vault. Not a secret. */
+	public const CHECK_PLAINTEXT = 'handl-aicac-key-custody-ok-v1';
+
 	public const PAGE_SLUG = 'handl-aicac-key-custody';
 
 	public const CHANNEL = 'key_custody';
@@ -44,6 +53,15 @@ final class Key_Custody {
 
 	/** @var array<string,bool> Per-request handoff log dedupe. */
 	private static $logged_handoffs = array();
+
+	/** @var bool Re-entry guard for amnesia detection. */
+	private static $noting = false;
+
+	/** @var bool Re-entry guard while proving a key still decrypts. */
+	private static $sealing = false;
+
+	/** @var bool One notice echo per request (admin + network hooks). */
+	private static $notice_rendered = false;
 
 	/**
 	 * Top-3 option → provider map (keyscan common patterns).
@@ -76,14 +94,21 @@ final class Key_Custody {
 		}
 		add_action( 'admin_menu', array( self::class, 'register_menu' ), 20 );
 		add_action( 'admin_init', array( self::class, 'maybe_handle_post' ), 6 );
+		add_action( 'admin_notices', array( self::class, 'maybe_render_amnesia_notice' ) );
+		add_action( 'network_admin_notices', array( self::class, 'maybe_render_amnesia_notice' ) );
 	}
 
 	public static function reset_for_tests(): void {
 		self::$registered       = false;
 		self::$skip_inject      = false;
 		self::$logged_handoffs  = array();
+		self::$noting           = false;
+		self::$sealing          = false;
+		self::$notice_rendered  = false;
 		delete_option( self::SETTINGS_OPTION );
 		delete_option( self::VAULT_OPTION );
+		delete_option( self::CHECK_OPTION );
+		unset( $GLOBALS['handl_aicac_test_salts'] );
 	}
 
 	/**
@@ -244,6 +269,7 @@ final class Key_Custody {
 			'c'          => $enc['c'],
 		);
 		self::save_vault( $keys );
+		self::seal_check();
 
 		return true;
 	}
@@ -287,7 +313,18 @@ final class Key_Custody {
 			return '';
 		}
 
-		return self::decrypt( (string) $row['n'], (string) $row['c'] );
+		$plain = self::decrypt( (string) $row['n'], (string) $row['c'] );
+		if ( self::$sealing ) {
+			return $plain;
+		}
+		if ( '' === $plain ) {
+			self::maybe_note_amnesia();
+
+			return '';
+		}
+		self::maybe_seal_if_proven();
+
+		return $plain;
 	}
 
 	public static function has_vault_entry( string $provider ): bool {
@@ -789,10 +826,270 @@ final class Key_Custody {
 	 * 32-byte key from WP salts.
 	 */
 	public static function derived_key(): string {
-		$auth   = function_exists( 'wp_salt' ) ? (string) wp_salt( 'auth' ) : 'handl-aicac-auth';
-		$secure = function_exists( 'wp_salt' ) ? (string) wp_salt( 'secure_auth' ) : 'handl-aicac-secure';
+		$auth   = self::salt_value( 'auth' );
+		$secure = self::salt_value( 'secure_auth' );
 		$hash   = hash( 'sha256', $auth . '|' . $secure . '|handl_aicac_key_custody_v1', true );
 
 		return substr( $hash, 0, SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
+	}
+
+	/**
+	 * Salt material for one scheme. Tests override via $GLOBALS['handl_aicac_test_salts']
+	 * because the unit bootstrap stubs wp_salt() and ignores AUTH_KEY.
+	 */
+	private static function salt_value( string $scheme ): string {
+		if ( isset( $GLOBALS['handl_aicac_test_salts'] ) && is_array( $GLOBALS['handl_aicac_test_salts'] ) && array_key_exists( $scheme, $GLOBALS['handl_aicac_test_salts'] ) ) {
+			return (string) $GLOBALS['handl_aicac_test_salts'][ $scheme ];
+		}
+		if ( function_exists( 'wp_salt' ) ) {
+			return (string) wp_salt( $scheme );
+		}
+
+		return 'secure_auth' === $scheme ? 'handl-aicac-secure' : 'handl-aicac-auth';
+	}
+
+	/**
+	 * Write a fresh check value under the current salts. Does not touch the vault option.
+	 */
+	public static function seal_check(): bool {
+		if ( ! self::crypto_available() ) {
+			return false;
+		}
+		$enc = self::encrypt( self::CHECK_PLAINTEXT );
+		if ( null === $enc ) {
+			return false;
+		}
+		update_option(
+			self::CHECK_OPTION,
+			array(
+				'n'      => $enc['n'],
+				'c'      => $enc['c'],
+				'logged' => false,
+			),
+			false
+		);
+
+		return true;
+	}
+
+	/**
+	 * @return array{n:string,c:string,logged:bool}
+	 */
+	private static function get_check(): array {
+		$raw = get_option( self::CHECK_OPTION, array() );
+		if ( ! is_array( $raw ) ) {
+			return array(
+				'n'      => '',
+				'c'      => '',
+				'logged' => false,
+			);
+		}
+
+		return array(
+			'n'      => isset( $raw['n'] ) ? (string) $raw['n'] : '',
+			'c'      => isset( $raw['c'] ) ? (string) $raw['c'] : '',
+			'logged' => ! empty( $raw['logged'] ),
+		);
+	}
+
+	/**
+	 * absent | ok | failed. Failed means a stored check no longer opens. Missing is not a failure.
+	 */
+	public static function check_state(): string {
+		$check = self::get_check();
+		if ( '' === $check['n'] || '' === $check['c'] ) {
+			return 'absent';
+		}
+		if ( ! self::crypto_available() ) {
+			return 'absent';
+		}
+		$plain = self::decrypt( $check['n'], $check['c'] );
+
+		return self::CHECK_PLAINTEXT === $plain ? 'ok' : 'failed';
+	}
+
+	/**
+	 * At least one stored ciphertext. Revoked rows clear n/c and do not count.
+	 */
+	public static function vault_has_ciphertext(): bool {
+		foreach ( self::get_vault() as $row ) {
+			if ( '' !== (string) ( $row['n'] ?? '' ) && '' !== (string) ( $row['c'] ?? '' ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Salts no longer open the check, and a stored key is still sitting there.
+	 * A missing check is not amnesia: a corrupt row must keep the existing empty path.
+	 */
+	public static function is_key_amnesia(): bool {
+		return self::crypto_available()
+			&& self::vault_has_ciphertext()
+			&& 'failed' === self::check_state();
+	}
+
+	/**
+	 * Seal a missing check only after a stored key decrypts under the current salts.
+	 */
+	private static function maybe_seal_if_proven(): void {
+		if ( self::$sealing || 'absent' !== self::check_state() || ! self::vault_has_ciphertext() ) {
+			return;
+		}
+		self::$sealing = true;
+		$proven        = false;
+		foreach ( self::providers() as $provider ) {
+			if ( '' !== self::plaintext_for( $provider ) ) {
+				$proven = true;
+				break;
+			}
+		}
+		self::$sealing = false;
+		if ( $proven ) {
+			self::seal_check();
+		}
+	}
+
+	/**
+	 * Restored salts should be allowed to log again the next time the check fails.
+	 */
+	private static function maybe_clear_logged_if_healthy(): void {
+		if ( 'ok' !== self::check_state() ) {
+			return;
+		}
+		$check = self::get_check();
+		if ( empty( $check['logged'] ) ) {
+			return;
+		}
+		update_option(
+			self::CHECK_OPTION,
+			array(
+				'n'      => $check['n'],
+				'c'      => $check['c'],
+				'logged' => false,
+			),
+			false
+		);
+	}
+
+	/**
+	 * Record amnesia once per failed check. Never deletes vault rows.
+	 *
+	 * @return bool Whether the salt notice should show.
+	 */
+	public static function maybe_note_amnesia(): bool {
+		if ( self::$noting ) {
+			return self::is_key_amnesia();
+		}
+		self::$noting = true;
+		try {
+			self::maybe_seal_if_proven();
+			self::maybe_clear_logged_if_healthy();
+			if ( ! self::is_key_amnesia() ) {
+				return false;
+			}
+			$check = self::get_check();
+			if ( empty( $check['logged'] ) ) {
+				self::append_amnesia_log();
+				update_option(
+					self::CHECK_OPTION,
+					array(
+						'n'      => $check['n'],
+						'c'      => $check['c'],
+						'logged' => true,
+					),
+					false
+				);
+			}
+
+			return true;
+		} finally {
+			self::$noting = false;
+		}
+	}
+
+	/**
+	 * Plain sentence shared by the admin notice and the Activity row.
+	 */
+	public static function amnesia_message(): string {
+		return __( 'Security keys changed. Stored AI provider keys cannot be read.', 'handl-ai-connector-access-control' );
+	}
+
+	/**
+	 * Notice HTML for manage_options users, or empty. Does not touch the vault option.
+	 */
+	public static function amnesia_notice_html(): string {
+		if ( ! self::current_user_can_manage() ) {
+			return '';
+		}
+		if ( ! self::maybe_note_amnesia() ) {
+			return '';
+		}
+		$url = function_exists( 'admin_url' )
+			? admin_url( 'admin.php?page=' . self::PAGE_SLUG )
+			: 'admin.php?page=' . self::PAGE_SLUG;
+
+		return '<div class="notice notice-error handl-aicac-key-amnesia"><p>'
+			. esc_html( self::amnesia_message() )
+			. ' <a href="' . esc_url( $url ) . '">'
+			. esc_html__( 'Enter them again on Key custody.', 'handl-ai-connector-access-control' )
+			. '</a></p></div>';
+	}
+
+	/**
+	 * One admin notice when stored keys can no longer be opened.
+	 */
+	public static function maybe_render_amnesia_notice(): void {
+		if ( self::$notice_rendered ) {
+			return;
+		}
+		$html = self::amnesia_notice_html();
+		if ( '' === $html ) {
+			return;
+		}
+		self::$notice_rendered = true;
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in amnesia_notice_html().
+	}
+
+	private static function current_user_can_manage(): bool {
+		if ( class_exists( Caps::class, false ) ) {
+			return Caps::user_can_manage();
+		}
+
+		return function_exists( 'current_user_can' ) && current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Always-on Activity row. Direct write so a salt failure is not collapsed or re-alerted.
+	 */
+	private static function append_amnesia_log(): void {
+		$now   = class_exists( Clock::class, false ) ? Clock::now() : time();
+		$event = array(
+			'ts'              => $now,
+			'plugin'          => null,
+			'decision'        => 'deny',
+			'would_decision'  => 'deny',
+			'denial_reason'   => self::amnesia_message(),
+			'decision_source' => self::REASON,
+			'key_source'      => 'custody',
+			'key_custody'     => 'amnesia',
+			'channel'         => self::CHANNEL,
+			'reason'          => 'key_amnesia',
+		);
+		$log   = get_option( Plugin::LOG_OPTION_KEY, array() );
+		if ( ! is_array( $log ) ) {
+			$log = array();
+		}
+		$log[] = $event;
+		if ( class_exists( Policy::class, false ) && method_exists( Policy::class, 'apply_log_retention' ) ) {
+			$policy = get_option( Plugin::OPTION_KEY, array() );
+			if ( ! is_array( $policy ) ) {
+				$policy = array();
+			}
+			$log = Policy::apply_log_retention( $log, $policy, $now );
+		}
+		update_option( Plugin::LOG_OPTION_KEY, $log, false );
 	}
 }
