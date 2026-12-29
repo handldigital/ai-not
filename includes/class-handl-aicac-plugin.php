@@ -214,6 +214,7 @@ final class Plugin {
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-prehistory.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-signpost.php';
 		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-front-door.php';
+		require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-vault.php';
 
 		Policy::instance()->init();
 		Latency::instance()->init();
@@ -348,6 +349,7 @@ final class Plugin {
 		Toolbelt::init();
 		Prehistory::init();
 		Signpost::init();
+		Vault::init();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once HANDL_AICAC_DIR . '/includes/class-handl-aicac-cli.php';
