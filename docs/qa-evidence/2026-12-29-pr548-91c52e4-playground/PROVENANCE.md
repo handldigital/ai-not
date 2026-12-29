@@ -62,3 +62,17 @@ These four shots were retaken at that SHA. The black bar is `git rev-parse HEAD`
 | `05-activity-second-load.png` | Same row on the second load. Replaced with `04` so the old Deny shot is not left next to the new one. Still 1 of 1. |
 | `06-restored-notice-gone.png` | Original `AUTH_KEY` restored. Notice gone. `Stored key ••••52e4` still shown. Admin bar is `0 blocked today`. |
 
+## Recapture at `37c4f24`
+
+The reader special cases are gone. Head is `37c4f246fc2dd596d59ec8322f1afe0d7921857e`. The diff against main is two files: `includes/class-handl-aicac-key-custody.php` and `tests/Unit/KeyAmnesiaTest.php`. The row is a system event, the same shape as Dormant: `decision` `key_amnesia`, `channel` `key_custody`, `source` `system`, `plugin` empty, sentence in `summary`. Written only through `Policy::append_log_event()`.
+
+Shots 03, 04 and 05 were retaken at that SHA. The black bar is `git rev-parse HEAD` of the mounted worktree. Shot 05 was replaced so the `1cbb7f9` sentence shot is not left beside the new token. Shot 06 and the earlier shots stay as they were. The notice and check code did not change.
+
+The capture turned Activity logging on before the salt change. Logging is off by default, and `Policy::append_log_event()` stores nothing when it is off, the same as Dormant. That switch is not in the product PR. With logging left off, the Activity page showed 0 entries.
+
+| File | What it shows now |
+|---|---|
+| `03-notice-after-auth-key.png` | Notice and link unchanged. Admin bar is `AI Access · 0 blocked today`. Stored row still present. Bar is `37c4f24`. |
+| `04-activity-first-load.png` | One row, `2026-12-29 08:20:42`. Decision cell is the raw token `key_amnesia`. Plugin cell is `unknown`. No Deny badge and no "Blocked by HandL:" prefix. Admin bar is `0 blocked today`. The sentence is in `summary` and is not rendered. |
+| `05-activity-second-load.png` | Same row, still 1 of 1. Replaced so the old sentence shot is not left beside this one. |
+
