@@ -48,3 +48,17 @@ A site whose salts changed before this code ever sealed a check cannot be told a
 ## AC6
 
 Corrupt-entry behavior is `tests/Unit/KeyAmnesiaTest.php` `test_corrupt_entry_stays_on_the_empty_path_without_the_salt_notice`. It is not a salt change, so it is not in this Playground run.
+
+## Recapture at `1cbb7f9`
+
+The first pack counted the salt change as a blocked call. `1cbb7f994a917a828413e35c3ca56232d415aee9` records it as an audit row, not a deny.
+
+These four shots were retaken at that SHA. The black bar is `git rev-parse HEAD` of the mounted worktree. The other shots in this folder stay at `91c52e4`. The notice and check code did not change.
+
+| File | What changed |
+|---|---|
+| `03-notice-after-auth-key.png` | Notice and link unchanged. Admin bar reads `0 blocked today`. Stored row still present. |
+| `04-activity-first-load.png` | One row, `2026-12-29 08:06:58`. Decision cell is the plain sentence. No Deny badge and no "Blocked by HandL:" prefix. Plugin cell is a dash, not "unknown". Admin bar is `0 blocked today`. |
+| `05-activity-second-load.png` | Same row on the second load. Replaced with `04` so the old Deny shot is not left next to the new one. Still 1 of 1. |
+| `06-restored-notice-gone.png` | Original `AUTH_KEY` restored. Notice gone. `Stored key ••••52e4` still shown. Admin bar is `0 blocked today`. |
+
