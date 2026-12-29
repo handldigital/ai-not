@@ -8571,9 +8571,16 @@ echo '<p class="description">' . esc_html__( 'Plugin rules set the main access l
 		echo '<tr>';
 		echo '<td class="column-time">' . esc_html( $ts ? wp_date( 'Y-m-d H:i:s', $ts ) : '—' ) . '</td>';
 		echo '<td>';
-		echo $this->render_decision_badge( $decision ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		if ( class_exists( Why::class, false ) ) {
-			echo Why::render_expander( $row ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( class_exists( Key_Custody::class, false ) && Key_Custody::is_amnesia_log_row( $row ) ) {
+			$amnesia_line = isset( $row['denial_reason'] ) ? (string) $row['denial_reason'] : '';
+			if ( '' !== $amnesia_line ) {
+				echo '<span class="description handl-aicac-denial-reason">' . esc_html( $amnesia_line ) . '</span>';
+			}
+		} else {
+			echo $this->render_decision_badge( $decision ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			if ( class_exists( Why::class, false ) ) {
+				echo Why::render_expander( $row ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
 		}
 		$storm_count = Retry_Storm::storm_count_from_row( $row );
 		if ( $storm_count > 0 ) {
@@ -8787,6 +8794,8 @@ echo '<p class="description">' . esc_html__( 'Plugin rules set the main access l
 				echo esc_html__( 'Rule note:', 'handl-ai-connector-access-control' ) . ' ' . esc_html( $trunc );
 				echo '</span>';
 			}
+		} elseif ( class_exists( Key_Custody::class, false ) && Key_Custody::is_amnesia_log_row( $row ) ) {
+			echo '<span class="handl-aicac-muted">—</span>';
 		} else {
 			echo '<span class="handl-aicac-muted">' . esc_html__( 'unknown', 'handl-ai-connector-access-control' ) . '</span>';
 		}

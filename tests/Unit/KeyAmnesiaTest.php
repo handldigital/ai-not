@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace HandL\AICAC\Tests\Unit;
 
+use HandL\AICAC\Adminbar;
+use HandL\AICAC\Dashboard_Widget;
 use HandL\AICAC\Key_Custody;
 use HandL\AICAC\Plugin;
 use PHPUnit\Framework\TestCase;
@@ -161,6 +163,35 @@ final class KeyAmnesiaTest extends TestCase {
 
 		$this->assertSame( '', Key_Custody::amnesia_notice_html() );
 		$this->assertSame( array(), $this->amnesia_rows() );
+	}
+
+	public function test_amnesia_row_does_not_count_as_blocked_today(): void {
+		Key_Custody::store_key( 'openai', self::PLAIN, 1_700_000_100 );
+		$this->rotate_auth_key();
+		$this->assertNotSame( '', Key_Custody::amnesia_notice_html() );
+
+		$rows = $this->amnesia_rows();
+		$this->assertCount( 1, $rows );
+		$this->assertSame( 'key_amnesia', $rows[0]['decision'] ?? '' );
+		$this->assertSame( 'key_amnesia', $rows[0]['would_decision'] ?? '' );
+		$this->assertSame( 'Security keys changed. Stored AI provider keys cannot be read.', $rows[0]['denial_reason'] ?? '' );
+
+		$log  = get_option( Plugin::LOG_OPTION_KEY, array() );
+		$log  = is_array( $log ) ? $log : array();
+		$now  = isset( $rows[0]['ts'] ) ? (int) $rows[0]['ts'] : 1_700_000_200;
+		$snap = Adminbar::build_snapshot( array(), $log, array(), false, $now );
+		$this->assertSame( 0, $snap['deny_count'] );
+
+		$policy = array(
+			'log_enabled' => true,
+			'audit_only'  => false,
+		);
+		$widget = Dashboard_Widget::build_snapshot( $policy, $log, $now );
+		$denies = (int) ( $widget['activity']['calls_by_decision']['deny'] ?? 0 );
+		$calls  = (int) ( $widget['activity']['ai_client_call_count'] ?? 0 );
+		$this->assertSame( 0, $denies );
+		$this->assertSame( 0, $calls );
+		$this->assertSame( array(), $widget['top'] );
 	}
 
 	/**
