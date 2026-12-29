@@ -329,10 +329,6 @@ final class Rest {
 				continue;
 			}
 
-			if ( class_exists( Key_Custody::class, false ) && Key_Custody::is_amnesia_log_row( $row ) ) {
-				continue;
-			}
-
 			$is_direct = isset( $row['channel'] ) && 'direct_http' === (string) $row['channel'];
 			if ( $is_direct ) {
 				$c = isset( $row['count'] ) ? (int) $row['count'] : 1;

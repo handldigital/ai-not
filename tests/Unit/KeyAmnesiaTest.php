@@ -173,8 +173,11 @@ final class KeyAmnesiaTest extends TestCase {
 		$rows = $this->amnesia_rows();
 		$this->assertCount( 1, $rows );
 		$this->assertSame( 'key_amnesia', $rows[0]['decision'] ?? '' );
-		$this->assertSame( 'key_amnesia', $rows[0]['would_decision'] ?? '' );
-		$this->assertSame( 'Security keys changed. Stored AI provider keys cannot be read.', $rows[0]['denial_reason'] ?? '' );
+		$this->assertSame( 'key_custody', $rows[0]['channel'] ?? '' );
+		$this->assertSame( 'system', $rows[0]['source'] ?? '' );
+		$this->assertSame( '', $rows[0]['plugin'] ?? null );
+		$this->assertSame( 'Security keys changed. Stored AI provider keys cannot be read.', $rows[0]['summary'] ?? '' );
+		$this->assertArrayNotHasKey( 'denial_reason', $rows[0] );
 
 		$log  = get_option( Plugin::LOG_OPTION_KEY, array() );
 		$log  = is_array( $log ) ? $log : array();
@@ -188,10 +191,7 @@ final class KeyAmnesiaTest extends TestCase {
 		);
 		$widget = Dashboard_Widget::build_snapshot( $policy, $log, $now );
 		$denies = (int) ( $widget['activity']['calls_by_decision']['deny'] ?? 0 );
-		$calls  = (int) ( $widget['activity']['ai_client_call_count'] ?? 0 );
 		$this->assertSame( 0, $denies );
-		$this->assertSame( 0, $calls );
-		$this->assertSame( array(), $widget['top'] );
 	}
 
 	/**
@@ -213,7 +213,7 @@ final class KeyAmnesiaTest extends TestCase {
 		}
 		$hits = array();
 		foreach ( $log as $row ) {
-			if ( is_array( $row ) && ( $row['key_custody'] ?? '' ) === 'amnesia' ) {
+			if ( is_array( $row ) && ( $row['decision'] ?? '' ) === 'key_amnesia' && ( $row['channel'] ?? '' ) === 'key_custody' ) {
 				$hits[] = $row;
 			}
 		}

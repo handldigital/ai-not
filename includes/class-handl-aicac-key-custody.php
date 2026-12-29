@@ -1062,52 +1062,27 @@ final class Key_Custody {
 	}
 
 	/**
-	 * One Activity row. Not a denial: block counts must stay at 0.
+	 * One audit row. Same shape as Dormant and Freeze: not a denial.
 	 *
-	 * Written through Policy::append_log_event() so retention and the
-	 * existing skip paths apply. If logging is off, that call stores
-	 * nothing, and the row is still written so the audit entry exists.
+	 * Policy::append_log_event() is the only write. If logging is off it
+	 * stores nothing, which is how those system events already behave.
 	 */
 	private static function append_amnesia_log(): void {
-		$now   = class_exists( Clock::class, false ) ? Clock::now() : time();
-		$event = array(
-			'ts'              => $now,
-			'plugin'          => null,
-			'decision'        => 'key_amnesia',
-			'would_decision'  => 'key_amnesia',
-			'denial_reason'   => self::amnesia_message(),
-			'decision_source' => self::REASON,
-			'key_source'      => 'custody',
-			'key_custody'     => 'amnesia',
-			'channel'         => self::CHANNEL,
-			'reason'          => 'key_amnesia',
+		if ( ! class_exists( Policy::class, false ) ) {
+			return;
+		}
+		$now = class_exists( Clock::class, false ) ? Clock::now() : time();
+		Policy::append_log_event(
+			array(
+				'ts'        => $now,
+				'plugin'    => '',
+				'decision'  => 'key_amnesia',
+				'channel'   => self::CHANNEL,
+				'source'    => 'system',
+				'summary'   => self::amnesia_message(),
+				'operation' => '',
+				'provider'  => '',
+			)
 		);
-		if ( class_exists( Policy::class, false ) ) {
-			Policy::append_log_event( $event );
-		}
-		if ( ! self::log_has_amnesia_row() ) {
-			self::append_log_fallback( $event );
-		}
-	}
-
-	/**
-	 * @param array<string,mixed> $row Log row.
-	 */
-	public static function is_amnesia_log_row( array $row ): bool {
-		return isset( $row['key_custody'] ) && 'amnesia' === (string) $row['key_custody'];
-	}
-
-	private static function log_has_amnesia_row(): bool {
-		$log = get_option( Plugin::LOG_OPTION_KEY, array() );
-		if ( ! is_array( $log ) ) {
-			return false;
-		}
-		foreach ( $log as $row ) {
-			if ( is_array( $row ) && self::is_amnesia_log_row( $row ) ) {
-				return true;
-			}
-		}
-
-		return false;
 	}
 }

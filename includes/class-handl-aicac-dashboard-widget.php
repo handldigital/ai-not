@@ -149,9 +149,6 @@ final class Dashboard_Widget {
 			if ( isset( $row['channel'] ) && 'direct_http' === (string) $row['channel'] ) {
 				continue;
 			}
-			if ( class_exists( Key_Custody::class, false ) && Key_Custody::is_amnesia_log_row( $row ) ) {
-				continue;
-			}
 			$plugin = isset( $row['plugin'] ) ? trim( (string) $row['plugin'] ) : '';
 			if ( '' === $plugin ) {
 				$plugin = Analytics::UNKNOWN_KEY;
