@@ -359,6 +359,53 @@ final class UnderpassTest extends TestCase {
 		$this->assertSame( array(), $builder->providers );
 	}
 
+	public function test_badge_payload_skips_a_direct_call_to_the_same_backup(): void {
+		$direct_ts = self::NOW;
+		$fail_ts   = self::NOW + 60;
+		update_option(
+			Plugin::LOG_OPTION_KEY,
+			array(
+				array(
+					'ts'        => $direct_ts,
+					'decision'  => 'allow',
+					'provider'  => 'mistral',
+					'plugin'    => self::PLUGIN,
+					'operation' => 'generate_text',
+				),
+				array(
+					'ts'             => $fail_ts,
+					'decision'       => 'allow',
+					'provider'       => 'mistral',
+					'plugin'         => self::PLUGIN,
+					'operation'      => 'generate_text',
+					'underpass'      => true,
+					'underpass_from' => 'openai',
+				),
+			)
+		);
+
+		$payload = Underpass::badge_payload();
+		$this->assertCount( 1, $payload );
+		$this->assertSame( wp_date( 'Y-m-d H:i:s', $fail_ts ), $payload[0]['time'] );
+		$this->assertNotSame( wp_date( 'Y-m-d H:i:s', $direct_ts ), $payload[0]['time'] );
+		$this->assertSame( self::PLUGIN, $payload[0]['plugin'] );
+		$this->assertSame( 'mistral', $payload[0]['provider'] );
+		$this->assertStringContainsString( 'Sent to backup', $payload[0]['html'] );
+
+		$_GET['page'] = 'handl-aicac-activity';
+		ob_start();
+		Underpass::maybe_inject_activity();
+		$html = (string) ob_get_clean();
+		unset( $_GET['page'] );
+
+		$this->assertStringContainsString( wp_date( 'Y-m-d H:i:s', $fail_ts ), $html );
+		$this->assertStringNotContainsString( wp_date( 'Y-m-d H:i:s', $direct_ts ), $html );
+		$this->assertStringNotContainsString( 'indexOf', $html );
+		$this->assertStringContainsString( 'time!==r.time', $html );
+		$this->assertStringContainsString( 'provider!==r.provider', $html );
+		$this->assertStringContainsString( '===r.plugin', $html );
+	}
+
 	/**
 	 * @param list<array{scope:string,key:string,provider:string,model:string}> $rules Rules.
 	 */

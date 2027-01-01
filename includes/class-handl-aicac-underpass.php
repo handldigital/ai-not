@@ -381,14 +381,17 @@ final class Underpass {
 		exit;
 	}
 
-	public static function maybe_inject_activity(): void {
-		if ( ! self::user_can_view() || ! self::is_activity_screen() ) {
-			return;
-		}
+	/**
+	 * Failover rows only. A direct call to the same backup is left out.
+	 * Time uses the Activity column format so the injector can match one row.
+	 *
+	 * @return list<array{time:string,plugin:string,provider:string,html:string}>
+	 */
+	public static function badge_payload(): array {
 		$key = class_exists( Plugin::class, false ) ? Plugin::LOG_OPTION_KEY : 'handl_aicac_recent_calls';
 		$log = get_option( $key, array() );
 		if ( ! is_array( $log ) ) {
-			return;
+			return array();
 		}
 		$payload = array();
 		foreach ( $log as $row ) {
@@ -399,13 +402,28 @@ final class Underpass {
 			if ( '' === $html ) {
 				continue;
 			}
+			$ts       = isset( $row['ts'] ) ? (int) $row['ts'] : 0;
+			$plugin   = isset( $row['plugin'] ) ? (string) $row['plugin'] : '';
+			$provider = self::sanitize_id( (string) ( $row['provider'] ?? '' ) );
+			if ( $ts <= 0 || '' === $plugin || '' === $provider ) {
+				continue;
+			}
 			$payload[] = array(
-				'plugin'    => (string) ( $row['plugin'] ?? '' ),
-				'operation' => (string) ( $row['operation'] ?? '' ),
-				'provider'  => (string) ( $row['provider'] ?? '' ),
-				'html'      => $html,
+				'time'     => wp_date( 'Y-m-d H:i:s', $ts ),
+				'plugin'   => $plugin,
+				'provider' => $provider,
+				'html'     => $html,
 			);
 		}
+
+		return $payload;
+	}
+
+	public static function maybe_inject_activity(): void {
+		if ( ! self::user_can_view() || ! self::is_activity_screen() ) {
+			return;
+		}
+		$payload = self::badge_payload();
 		if ( empty( $payload ) ) {
 			return;
 		}
@@ -422,13 +440,19 @@ final class Underpass {
 		echo 'function txt(el){return (el&&el.textContent||"").replace(/\\s+/g," ").trim();}';
 		echo 'for(var i=0;i<trs.length;i++){';
 		echo 'var tr=trs[i];if(tr.querySelector(".handl-aicac-underpass"))continue;';
-		echo 'var cell=tr.querySelector("td.column-provider");if(!cell)continue;';
+		echo 'var timeCell=tr.querySelector("td.column-time");';
+		echo 'var cell=tr.querySelector("td.column-provider");';
+		echo 'if(!timeCell||!cell)continue;';
+		echo 'var time=txt(timeCell);';
 		echo 'var provider=txt(cell.querySelector("code"));';
-		echo 'var plugin="";var codes=tr.querySelectorAll("td code");';
-		echo 'for(var ci=0;ci<codes.length;ci++){var ct=txt(codes[ci]);if(ct.indexOf("/")!==-1){plugin=ct;break;}}';
+		echo 'var codes=tr.querySelectorAll("code");';
 		echo 'for(var j=0;j<rows.length;j++){';
-		echo 'var r=rows[j];if(r.provider&&provider!==r.provider)continue;';
-		echo 'if(r.plugin&&plugin&&plugin.indexOf(r.plugin)===-1)continue;';
+		echo 'var r=rows[j];';
+		echo 'if(!r.time||!r.provider||!r.plugin)continue;';
+		echo 'if(time!==r.time||provider!==r.provider)continue;';
+		echo 'var hit=false;';
+		echo 'for(var ci=0;ci<codes.length;ci++){if(txt(codes[ci])===r.plugin){hit=true;break;}}';
+		echo 'if(!hit)continue;';
 		echo 'cell.insertAdjacentHTML("beforeend", " "+r.html);rows.splice(j,1);break;';
 		echo '}}';
 		echo '})();</script>';
