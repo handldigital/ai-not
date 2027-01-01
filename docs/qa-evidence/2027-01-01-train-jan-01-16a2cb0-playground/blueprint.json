@@ -1,0 +1,14 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/admin.php?page=handl-aicac",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "login", "username": "admin", "password": "password" },
+    { "step": "activatePlugin", "pluginPath": "handl-ai-connector-access-control/handl-ai-connector-access-control.php" },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nupdate_option('handl_aicac_onboard', array('status'=>'complete','eligible'=>true,'step'=>4,'mode'=>'observe','observe_days'=>14,'review_due_ts'=>0,'leads_consent'=>false,'scan_status'=>'skipped'), false);\nupdate_option('handl_aicac_checklist', array('dismissed'=>true,'simulator_tried'=>false), false);\nupdate_option('handl_aicac_ui_mode', 'full', false);\nif ( class_exists('\\HandL\\AICAC\\Demo_Mode') ) { \\HandL\\AICAC\\Demo_Mode::seed(); }\n"
+    }
+  ]
+}

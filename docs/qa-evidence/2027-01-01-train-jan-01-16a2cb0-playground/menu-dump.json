@@ -1,0 +1,413 @@
+{
+  "menu": [
+    {
+      "title": "Dashboard",
+      "slug": "handl-aicac"
+    },
+    {
+      "title": "Rules",
+      "slug": "handl-aicac-rules"
+    },
+    {
+      "title": "Protections",
+      "slug": "handl-aicac-protections"
+    },
+    {
+      "title": "Activity",
+      "slug": "handl-aicac-activity"
+    },
+    {
+      "title": "Insights",
+      "slug": "handl-aicac-insights"
+    },
+    {
+      "title": "Policy Tools",
+      "slug": "handl-aicac-policy-tools"
+    },
+    {
+      "title": "Alerts & Settings",
+      "slug": "handl-aicac-alerts"
+    },
+    {
+      "title": "Waiting room",
+      "slug": "handl-aicac-waiting-room"
+    },
+    {
+      "title": "Cost statement",
+      "slug": "handl-aicac-chargeback"
+    },
+    {
+      "title": "Key custody",
+      "slug": "handl-aicac-key-custody"
+    },
+    {
+      "title": "AI-touched",
+      "slug": "handl-aicac-touched"
+    },
+    {
+      "title": "Acceptable use",
+      "slug": "handl-aicac-aup"
+    },
+    {
+      "title": "Content embargo",
+      "slug": "handl-aicac-embargo"
+    },
+    {
+      "title": "Visitor caps",
+      "slug": "handl-aicac-visitor"
+    },
+    {
+      "title": "Processor register",
+      "slug": "handl-aicac-register"
+    },
+    {
+      "title": "Rollback",
+      "slug": "handl-aicac-rollback"
+    },
+    {
+      "title": "Model retirement",
+      "slug": "handl-aicac-model-eol"
+    },
+    {
+      "title": "Spot-check",
+      "slug": "handl-aicac-spot-check"
+    },
+    {
+      "title": "Legal hold",
+      "slug": "handl-aicac-legal-hold"
+    },
+    {
+      "title": "Volume",
+      "slug": "handl-aicac-volume"
+    },
+    {
+      "title": "Sustainability",
+      "slug": "handl-aicac-carbon"
+    },
+    {
+      "title": "Training exposure",
+      "slug": "handl-aicac-train-exposure"
+    },
+    {
+      "title": "AI Act",
+      "slug": "handl-aicac-ai-act"
+    },
+    {
+      "title": "Concentration",
+      "slug": "handl-aicac-concentration"
+    },
+    {
+      "title": "Friction",
+      "slug": "handl-aicac-friction"
+    },
+    {
+      "title": "Drill",
+      "slug": "handl-aicac-drill"
+    },
+    {
+      "title": "Key age",
+      "slug": "handl-aicac-key-age"
+    },
+    {
+      "title": "Footprint",
+      "slug": "handl-aicac-footprint"
+    },
+    {
+      "title": "Unattended",
+      "slug": "handl-aicac-unattended"
+    },
+    {
+      "title": "Noise",
+      "slug": "handl-aicac-noise"
+    },
+    {
+      "title": "Succession",
+      "slug": "handl-aicac-succession"
+    },
+    {
+      "title": "Crosscheck",
+      "slug": "handl-aicac-crosscheck"
+    },
+    {
+      "title": "Limbo",
+      "slug": "handl-aicac-limbo"
+    },
+    {
+      "title": "Reconcile",
+      "slug": "handl-aicac-reconcile"
+    },
+    {
+      "title": "Cron pulse",
+      "slug": "handl-aicac-cron-pulse"
+    },
+    {
+      "title": "Sundial",
+      "slug": "handl-aicac-sundial"
+    },
+    {
+      "title": "Witness",
+      "slug": "handl-aicac-witness"
+    },
+    {
+      "title": "Gatekeeper",
+      "slug": "handl-aicac-gatekeeper"
+    },
+    {
+      "title": "Doppelganger",
+      "slug": "handl-aicac-doppelganger"
+    },
+    {
+      "title": "Tombstone",
+      "slug": "handl-aicac-tombstone"
+    },
+    {
+      "title": "Postcard",
+      "slug": "handl-aicac-postcard"
+    },
+    {
+      "title": "Environment",
+      "slug": "handl-aicac-env-policy"
+    },
+    {
+      "title": "Sleepwalker",
+      "slug": "handl-aicac-sleepwalker"
+    },
+    {
+      "title": "Coach",
+      "slug": "handl-aicac-coach"
+    },
+    {
+      "title": "Welcome back",
+      "slug": "handl-aicac-welcome-back"
+    },
+    {
+      "title": "User file",
+      "slug": "handl-aicac-dossier"
+    },
+    {
+      "title": "Role-change review",
+      "slug": "handl-aicac-chameleon"
+    },
+    {
+      "title": "Botwatch",
+      "slug": "handl-aicac-botwatch"
+    },
+    {
+      "title": "AI referrals",
+      "slug": "handl-aicac-dividend"
+    },
+    {
+      "title": "Cold cases",
+      "slug": "handl-aicac-coldcase"
+    },
+    {
+      "title": "Provider weather",
+      "slug": "handl-aicac-weather"
+    },
+    {
+      "title": "Manners",
+      "slug": "handl-aicac-manners"
+    },
+    {
+      "title": "Déjà vu",
+      "slug": "handl-aicac-dejavu"
+    },
+    {
+      "title": "Fine print",
+      "slug": "handl-aicac-fineprint"
+    },
+    {
+      "title": "Rush hour",
+      "slug": "handl-aicac-rush-hour"
+    },
+    {
+      "title": "Stowaway",
+      "slug": "handl-aicac-stowaway"
+    },
+    {
+      "title": "Snowflake",
+      "slug": "handl-aicac-snowflake"
+    },
+    {
+      "title": "Transport hygiene",
+      "slug": "handl-aicac-handshake"
+    },
+    {
+      "title": "Wallflower",
+      "slug": "handl-aicac-wallflower"
+    },
+    {
+      "title": "Chatterbox",
+      "slug": "handl-aicac-chatterbox"
+    },
+    {
+      "title": "Rate change alerts",
+      "slug": "handl-aicac-rate-shock"
+    },
+    {
+      "title": "Deputy",
+      "slug": "handl-aicac-deputy"
+    },
+    {
+      "title": "Legacy AI content",
+      "slug": "handl-aicac-relic"
+    },
+    {
+      "title": "Deny receipts",
+      "slug": "handl-aicac-deny-receipt"
+    },
+    {
+      "title": "API key sharing",
+      "slug": "handl-aicac-roommates"
+    },
+    {
+      "title": "Outbound media",
+      "slug": "handl-aicac-luggage"
+    },
+    {
+      "title": "Usage reference",
+      "slug": "handl-aicac-neighbors"
+    },
+    {
+      "title": "Model audition",
+      "slug": "handl-aicac-understudy"
+    },
+    {
+      "title": "Injection screen",
+      "slug": "handl-aicac-taint"
+    },
+    {
+      "title": "Exposure lookback",
+      "slug": "handl-aicac-lookback"
+    },
+    {
+      "title": "More tools",
+      "slug": "handl-aicac-foyer"
+    },
+    {
+      "title": "Secret tripwire",
+      "slug": "handl-aicac-tripwire"
+    },
+    {
+      "title": "AI request flags",
+      "slug": "handl-aicac-optout"
+    },
+    {
+      "title": "Response quarantine",
+      "slug": "handl-aicac-quarantine"
+    },
+    {
+      "title": "Phrasebook",
+      "slug": "handl-aicac-phrasebook"
+    },
+    {
+      "title": "Prompter",
+      "slug": "handl-aicac-prompter"
+    },
+    {
+      "title": "Toolbelt",
+      "slug": "handl-aicac-toolbelt"
+    },
+    {
+      "title": "Before AI Not",
+      "slug": "handl-aicac-prehistory"
+    },
+    {
+      "title": "Reply links",
+      "slug": "handl-aicac-signpost"
+    },
+    {
+      "title": "Access recertification",
+      "slug": "handl-aicac-recert"
+    }
+  ],
+  "registered": [
+    "ai-access-control_page_handl-aicac-activity",
+    "ai-access-control_page_handl-aicac-ai-act",
+    "ai-access-control_page_handl-aicac-alerts",
+    "ai-access-control_page_handl-aicac-aup",
+    "ai-access-control_page_handl-aicac-botwatch",
+    "ai-access-control_page_handl-aicac-carbon",
+    "ai-access-control_page_handl-aicac-chameleon",
+    "ai-access-control_page_handl-aicac-chargeback",
+    "ai-access-control_page_handl-aicac-chatterbox",
+    "ai-access-control_page_handl-aicac-coach",
+    "ai-access-control_page_handl-aicac-coldcase",
+    "ai-access-control_page_handl-aicac-concentration",
+    "ai-access-control_page_handl-aicac-cron-pulse",
+    "ai-access-control_page_handl-aicac-crosscheck",
+    "ai-access-control_page_handl-aicac-dejavu",
+    "ai-access-control_page_handl-aicac-deny-receipt",
+    "ai-access-control_page_handl-aicac-deputy",
+    "ai-access-control_page_handl-aicac-dividend",
+    "ai-access-control_page_handl-aicac-doppelganger",
+    "ai-access-control_page_handl-aicac-dossier",
+    "ai-access-control_page_handl-aicac-drill",
+    "ai-access-control_page_handl-aicac-embargo",
+    "ai-access-control_page_handl-aicac-env-policy",
+    "ai-access-control_page_handl-aicac-fineprint",
+    "ai-access-control_page_handl-aicac-footprint",
+    "ai-access-control_page_handl-aicac-foyer",
+    "ai-access-control_page_handl-aicac-friction",
+    "ai-access-control_page_handl-aicac-gatekeeper",
+    "ai-access-control_page_handl-aicac-handshake",
+    "ai-access-control_page_handl-aicac-insights",
+    "ai-access-control_page_handl-aicac-key-age",
+    "ai-access-control_page_handl-aicac-key-custody",
+    "ai-access-control_page_handl-aicac-legal-hold",
+    "ai-access-control_page_handl-aicac-limbo",
+    "ai-access-control_page_handl-aicac-lookback",
+    "ai-access-control_page_handl-aicac-luggage",
+    "ai-access-control_page_handl-aicac-manners",
+    "ai-access-control_page_handl-aicac-model-eol",
+    "ai-access-control_page_handl-aicac-neighbors",
+    "ai-access-control_page_handl-aicac-noise",
+    "ai-access-control_page_handl-aicac-optout",
+    "ai-access-control_page_handl-aicac-phrasebook",
+    "ai-access-control_page_handl-aicac-policy-tools",
+    "ai-access-control_page_handl-aicac-postcard",
+    "ai-access-control_page_handl-aicac-prehistory",
+    "ai-access-control_page_handl-aicac-prompter",
+    "ai-access-control_page_handl-aicac-protections",
+    "ai-access-control_page_handl-aicac-quarantine",
+    "ai-access-control_page_handl-aicac-rate-shock",
+    "ai-access-control_page_handl-aicac-recert",
+    "ai-access-control_page_handl-aicac-reconcile",
+    "ai-access-control_page_handl-aicac-register",
+    "ai-access-control_page_handl-aicac-relic",
+    "ai-access-control_page_handl-aicac-rollback",
+    "ai-access-control_page_handl-aicac-roommates",
+    "ai-access-control_page_handl-aicac-rules",
+    "ai-access-control_page_handl-aicac-rush-hour",
+    "ai-access-control_page_handl-aicac-signpost",
+    "ai-access-control_page_handl-aicac-sleepwalker",
+    "ai-access-control_page_handl-aicac-snowflake",
+    "ai-access-control_page_handl-aicac-spot-check",
+    "ai-access-control_page_handl-aicac-stowaway",
+    "ai-access-control_page_handl-aicac-succession",
+    "ai-access-control_page_handl-aicac-sundial",
+    "ai-access-control_page_handl-aicac-taint",
+    "ai-access-control_page_handl-aicac-tombstone",
+    "ai-access-control_page_handl-aicac-toolbelt",
+    "ai-access-control_page_handl-aicac-touched",
+    "ai-access-control_page_handl-aicac-train-exposure",
+    "ai-access-control_page_handl-aicac-tripwire",
+    "ai-access-control_page_handl-aicac-unattended",
+    "ai-access-control_page_handl-aicac-understudy",
+    "ai-access-control_page_handl-aicac-visitor",
+    "ai-access-control_page_handl-aicac-volume",
+    "ai-access-control_page_handl-aicac-waiting-room",
+    "ai-access-control_page_handl-aicac-wallflower",
+    "ai-access-control_page_handl-aicac-weather",
+    "ai-access-control_page_handl-aicac-welcome-back",
+    "ai-access-control_page_handl-aicac-witness",
+    "settings_page_handl-ai-connector-access-control",
+    "toplevel_page_handl-aicac"
+  ],
+  "debug": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "WP_DEBUG_DISPLAY": false
+  },
+  "log_exists": true
+}
