@@ -1,0 +1,338 @@
+{
+  "sha": "833ab2eae17375a81a462cafbd23b81706971053",
+  "steps": {
+    "grep": {
+      "option": "handl_aicac_underpass",
+      "present": false,
+      "bytes": "",
+      "len": 0
+    },
+    "arm-failover": {
+      "armed": "failover",
+      "down": {
+        "state": "open",
+        "consecutive_failures": 0,
+        "opened_ts": 1798793479,
+        "probe_in_flight": false,
+        "outcomes": [],
+        "manual": true
+      }
+    },
+    "fire-failover": {
+      "fired_provider": "openai",
+      "stamped_provider": false,
+      "prevent": false,
+      "snap": [],
+      "inner": null,
+      "log_count": 1,
+      "last": {
+        "ts": 1798793479,
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "caller": "mu-plugin",
+        "decision": "allow",
+        "would_decision": "allow",
+        "capability_family": "unknown",
+        "denial_reason": "",
+        "matched_tools": [],
+        "matched_abilities": [],
+        "user_id": 1,
+        "user_role": "administrator",
+        "uri": "/?underpass_pack=fire-failover",
+        "decision_source": "default:allow",
+        "provider": "mistral",
+        "model": "mistral-large",
+        "underpass": true,
+        "underpass_from": "openai",
+        "underpass_signal": "circuit",
+        "underpass_provider": "mistral",
+        "underpass_model": "mistral-large",
+        "underpass_rates": {
+          "input_per_m": 2.5,
+          "output_per_m": 10
+        }
+      },
+      "attrib": {
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "method": "mu-plugin"
+      },
+      "rows": [
+        {
+          "ts": 1798793479,
+          "plugin": "underpass-pack.php",
+          "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+          "caller": "mu-plugin",
+          "decision": "allow",
+          "would_decision": "allow",
+          "capability_family": "unknown",
+          "denial_reason": "",
+          "matched_tools": [],
+          "matched_abilities": [],
+          "user_id": 1,
+          "user_role": "administrator",
+          "uri": "/?underpass_pack=fire-failover",
+          "decision_source": "default:allow",
+          "provider": "mistral",
+          "model": "mistral-large",
+          "underpass": true,
+          "underpass_from": "openai",
+          "underpass_signal": "circuit",
+          "underpass_provider": "mistral",
+          "underpass_model": "mistral-large",
+          "underpass_rates": {
+            "input_per_m": 2.5,
+            "output_per_m": 10
+          }
+        }
+      ]
+    },
+    "activity-failover-dom": [
+      {
+        "time": "2027-01-01 08:51:19",
+        "provider": "mistral",
+        "badge": true,
+        "text": "2027-01-01 08:51:19 ALLOW Why? Role: administrator — Unknown mistral SENT TO BACKUP mistral mistral-large — — — underpass-pack.php underpass-pack.php underpass-pack.php — admin /?underpass_pack=fire-failover Create rule from this call"
+      }
+    ],
+    "fire-direct": {
+      "fired_provider": "mistral",
+      "stamped_provider": true,
+      "prevent": false,
+      "snap": [],
+      "inner": null,
+      "log_count": 2,
+      "last": {
+        "ts": 1798793482,
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "caller": "mu-plugin",
+        "decision": "allow",
+        "would_decision": "allow",
+        "capability_family": "unknown",
+        "denial_reason": "",
+        "matched_tools": [],
+        "matched_abilities": [],
+        "user_id": 1,
+        "user_role": "administrator",
+        "uri": "/?underpass_pack=fire-direct",
+        "decision_source": "default:allow",
+        "provider": "mistral",
+        "model": "mistral-large"
+      },
+      "attrib": {
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "method": "mu-plugin"
+      },
+      "rows": [
+        {
+          "ts": 1798793479,
+          "plugin": "underpass-pack.php",
+          "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+          "caller": "mu-plugin",
+          "decision": "allow",
+          "would_decision": "allow",
+          "capability_family": "unknown",
+          "denial_reason": "",
+          "matched_tools": [],
+          "matched_abilities": [],
+          "user_id": 1,
+          "user_role": "administrator",
+          "uri": "/?underpass_pack=fire-failover",
+          "decision_source": "default:allow",
+          "provider": "mistral",
+          "model": "mistral-large",
+          "underpass": true,
+          "underpass_from": "openai",
+          "underpass_signal": "circuit",
+          "underpass_provider": "mistral",
+          "underpass_model": "mistral-large",
+          "underpass_rates": {
+            "input_per_m": 2.5,
+            "output_per_m": 10
+          }
+        },
+        {
+          "ts": 1798793482,
+          "plugin": "underpass-pack.php",
+          "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+          "caller": "mu-plugin",
+          "decision": "allow",
+          "would_decision": "allow",
+          "capability_family": "unknown",
+          "denial_reason": "",
+          "matched_tools": [],
+          "matched_abilities": [],
+          "user_id": 1,
+          "user_role": "administrator",
+          "uri": "/?underpass_pack=fire-direct",
+          "decision_source": "default:allow",
+          "provider": "mistral",
+          "model": "mistral-large"
+        }
+      ]
+    },
+    "activity-direct-dom": [
+      {
+        "time": "2027-01-01 08:51:22",
+        "provider": "mistral",
+        "badge": false
+      },
+      {
+        "time": "2027-01-01 08:51:19",
+        "provider": "mistral",
+        "badge": true
+      }
+    ],
+    "arm-residency": {
+      "armed": "residency"
+    },
+    "fire-residency": {
+      "fired_provider": "openai",
+      "stamped_provider": false,
+      "prevent": true,
+      "snap": [],
+      "inner": null,
+      "log_count": 1,
+      "last": {
+        "ts": 1798793484,
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "caller": "mu-plugin",
+        "decision": "deny",
+        "would_decision": "deny",
+        "capability_family": "unknown",
+        "denial_reason": "residency",
+        "matched_tools": [],
+        "matched_abilities": [],
+        "user_id": 1,
+        "user_role": "administrator",
+        "uri": "/?underpass_pack=fire-residency",
+        "residency_region": "eu",
+        "residency_provider": "",
+        "residency_rule": "Listed for the European Union",
+        "residency_unknown": true,
+        "decision_source": "default:allow",
+        "provider": "anthropic",
+        "model": "claude-sonnet",
+        "underpass": true,
+        "underpass_denied": true,
+        "underpass_from": "openai",
+        "underpass_provider": "anthropic",
+        "underpass_model": "claude-sonnet",
+        "log_key": "aicac_29407f8e-68ed-49ea-b529-0896e5a8f21f",
+        "receipt": "AICAC-X39P-668Y",
+        "drift_first_seen": true,
+        "went_ai_first": true
+      },
+      "attrib": {
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "method": "mu-plugin"
+      },
+      "rows": [
+        {
+          "ts": 1798793484,
+          "plugin": "underpass-pack.php",
+          "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+          "caller": "mu-plugin",
+          "decision": "deny",
+          "would_decision": "deny",
+          "capability_family": "unknown",
+          "denial_reason": "residency",
+          "matched_tools": [],
+          "matched_abilities": [],
+          "user_id": 1,
+          "user_role": "administrator",
+          "uri": "/?underpass_pack=fire-residency",
+          "residency_region": "eu",
+          "residency_provider": "",
+          "residency_rule": "Listed for the European Union",
+          "residency_unknown": true,
+          "decision_source": "default:allow",
+          "provider": "anthropic",
+          "model": "claude-sonnet",
+          "underpass": true,
+          "underpass_denied": true,
+          "underpass_from": "openai",
+          "underpass_provider": "anthropic",
+          "underpass_model": "claude-sonnet",
+          "log_key": "aicac_29407f8e-68ed-49ea-b529-0896e5a8f21f",
+          "receipt": "AICAC-X39P-668Y",
+          "drift_first_seen": true,
+          "went_ai_first": true
+        }
+      ]
+    },
+    "arm-healthy": {
+      "armed": "healthy",
+      "state": {
+        "state": "closed",
+        "consecutive_failures": 0,
+        "opened_ts": 0,
+        "probe_in_flight": false,
+        "outcomes": [],
+        "manual": false
+      }
+    },
+    "fire-healthy": {
+      "fired_provider": "openai",
+      "stamped_provider": true,
+      "prevent": false,
+      "snap": [],
+      "inner": null,
+      "log_count": 1,
+      "last": {
+        "ts": 1798793488,
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "caller": "mu-plugin",
+        "decision": "allow",
+        "would_decision": "allow",
+        "capability_family": "unknown",
+        "denial_reason": "",
+        "matched_tools": [],
+        "matched_abilities": [],
+        "user_id": 1,
+        "user_role": "administrator",
+        "uri": "/?underpass_pack=fire-healthy",
+        "decision_source": "default:allow",
+        "provider": "openai",
+        "model": "gpt-4o"
+      },
+      "attrib": {
+        "plugin": "underpass-pack.php",
+        "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+        "method": "mu-plugin"
+      },
+      "rows": [
+        {
+          "ts": 1798793488,
+          "plugin": "underpass-pack.php",
+          "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+          "caller": "mu-plugin",
+          "decision": "allow",
+          "would_decision": "allow",
+          "capability_family": "unknown",
+          "denial_reason": "",
+          "matched_tools": [],
+          "matched_abilities": [],
+          "user_id": 1,
+          "user_role": "administrator",
+          "uri": "/?underpass_pack=fire-healthy",
+          "decision_source": "default:allow",
+          "provider": "openai",
+          "model": "gpt-4o"
+        }
+      ]
+    },
+    "activity-healthy-dom": [
+      {
+        "provider": "openai",
+        "badge": false,
+        "text": "2027-01-01 08:51:28 ALLOW Why? Role: administrator — Unknown openai gpt-4o — — — underpass-pack.php underpass-pack.php underpass-pack.php — admin /?underpass_pack=fire-healthy Create rule from this ca"
+      }
+    ]
+  }
+}

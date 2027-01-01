@@ -1,0 +1,12 @@
+[
+  {
+    "time": "2027-01-01 08:51:22",
+    "provider": "mistral",
+    "badge": false
+  },
+  {
+    "time": "2027-01-01 08:51:19",
+    "provider": "mistral",
+    "badge": true
+  }
+]

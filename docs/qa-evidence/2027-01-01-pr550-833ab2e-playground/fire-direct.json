@@ -1,0 +1,78 @@
+{
+  "fired_provider": "mistral",
+  "stamped_provider": true,
+  "prevent": false,
+  "snap": [],
+  "inner": null,
+  "log_count": 2,
+  "last": {
+    "ts": 1798793482,
+    "plugin": "underpass-pack.php",
+    "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+    "caller": "mu-plugin",
+    "decision": "allow",
+    "would_decision": "allow",
+    "capability_family": "unknown",
+    "denial_reason": "",
+    "matched_tools": [],
+    "matched_abilities": [],
+    "user_id": 1,
+    "user_role": "administrator",
+    "uri": "/?underpass_pack=fire-direct",
+    "decision_source": "default:allow",
+    "provider": "mistral",
+    "model": "mistral-large"
+  },
+  "attrib": {
+    "plugin": "underpass-pack.php",
+    "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+    "method": "mu-plugin"
+  },
+  "rows": [
+    {
+      "ts": 1798793479,
+      "plugin": "underpass-pack.php",
+      "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+      "caller": "mu-plugin",
+      "decision": "allow",
+      "would_decision": "allow",
+      "capability_family": "unknown",
+      "denial_reason": "",
+      "matched_tools": [],
+      "matched_abilities": [],
+      "user_id": 1,
+      "user_role": "administrator",
+      "uri": "/?underpass_pack=fire-failover",
+      "decision_source": "default:allow",
+      "provider": "mistral",
+      "model": "mistral-large",
+      "underpass": true,
+      "underpass_from": "openai",
+      "underpass_signal": "circuit",
+      "underpass_provider": "mistral",
+      "underpass_model": "mistral-large",
+      "underpass_rates": {
+        "input_per_m": 2.5,
+        "output_per_m": 10
+      }
+    },
+    {
+      "ts": 1798793482,
+      "plugin": "underpass-pack.php",
+      "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+      "caller": "mu-plugin",
+      "decision": "allow",
+      "would_decision": "allow",
+      "capability_family": "unknown",
+      "denial_reason": "",
+      "matched_tools": [],
+      "matched_abilities": [],
+      "user_id": 1,
+      "user_role": "administrator",
+      "uri": "/?underpass_pack=fire-direct",
+      "decision_source": "default:allow",
+      "provider": "mistral",
+      "model": "mistral-large"
+    }
+  ]
+}

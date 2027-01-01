@@ -1,0 +1,51 @@
+{
+  "fired_provider": "openai",
+  "stamped_provider": true,
+  "prevent": false,
+  "snap": [],
+  "inner": null,
+  "log_count": 1,
+  "last": {
+    "ts": 1798793488,
+    "plugin": "underpass-pack.php",
+    "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+    "caller": "mu-plugin",
+    "decision": "allow",
+    "would_decision": "allow",
+    "capability_family": "unknown",
+    "denial_reason": "",
+    "matched_tools": [],
+    "matched_abilities": [],
+    "user_id": 1,
+    "user_role": "administrator",
+    "uri": "/?underpass_pack=fire-healthy",
+    "decision_source": "default:allow",
+    "provider": "openai",
+    "model": "gpt-4o"
+  },
+  "attrib": {
+    "plugin": "underpass-pack.php",
+    "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+    "method": "mu-plugin"
+  },
+  "rows": [
+    {
+      "ts": 1798793488,
+      "plugin": "underpass-pack.php",
+      "file": "/wordpress/wp-content/mu-plugins/underpass-pack.php",
+      "caller": "mu-plugin",
+      "decision": "allow",
+      "would_decision": "allow",
+      "capability_family": "unknown",
+      "denial_reason": "",
+      "matched_tools": [],
+      "matched_abilities": [],
+      "user_id": 1,
+      "user_role": "administrator",
+      "uri": "/?underpass_pack=fire-healthy",
+      "decision_source": "default:allow",
+      "provider": "openai",
+      "model": "gpt-4o"
+    }
+  ]
+}
