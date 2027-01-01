@@ -38,6 +38,41 @@ final class UnderpassPromptStub {
 	}
 }
 
+final class UnderpassResolverStub {
+	public string $providerIdOrClassName;
+
+	public function __construct( string $provider ) {
+		$this->providerIdOrClassName = $provider;
+	}
+}
+
+final class UnderpassSdkStub {
+	public object $modelResolver;
+
+	public function __construct( string $provider ) {
+		$this->modelResolver = new UnderpassResolverStub( $provider );
+	}
+}
+
+class UnderpassParentBuilder {
+	private object $builder;
+
+	public function __construct( string $provider ) {
+		$this->builder = new UnderpassSdkStub( $provider );
+	}
+
+	public function using_provider( string $provider ): void {
+		unset( $provider );
+	}
+
+	public function using_model_preference( array $preference ): void {
+		unset( $preference );
+	}
+}
+
+final class UnderpassChildBuilder extends UnderpassParentBuilder {
+}
+
 final class UnderpassTest extends TestCase {
 
 	private const PLUGIN = 'connector/plugin.php';
@@ -357,6 +392,19 @@ final class UnderpassTest extends TestCase {
 
 		$this->assertFalse( Underpass::maybe_failover( false, $builder ) );
 		$this->assertSame( array(), $builder->providers );
+	}
+
+	public function test_wordpress_72_parent_provider_still_fails_over(): void {
+		$this->enable( array( $this->plugin_rule( 'mistral', 'mistral-large' ) ) );
+		$this->open_circuit( 'openai' );
+		$this->seed_allow( 'openai', 'hello' );
+		Underpass::set_test_snapshot( null );
+		$builder = new UnderpassChildBuilder( 'openai' );
+
+		$this->assertFalse( ( new \ReflectionClass( $builder ) )->hasProperty( 'builder' ) );
+		$this->assertFalse( Underpass::maybe_failover( false, $builder ) );
+		$this->assertSame( 'mistral', $this->last_log()['provider'] );
+		$this->assertTrue( $this->last_log()['underpass'] );
 	}
 
 	public function test_badge_payload_skips_a_direct_call_to_the_same_backup(): void {

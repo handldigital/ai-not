@@ -466,13 +466,88 @@ final class Underpass {
 		if ( is_array( self::$test_snapshot ) ) {
 			return self::$test_snapshot;
 		}
+		$snap = array();
 		if ( class_exists( Prompt_Snapshot::class, false ) ) {
-			$snap = Prompt_Snapshot::from_builder( $builder );
-
-			return is_array( $snap ) ? $snap : array();
+			$from = Prompt_Snapshot::from_builder( $builder );
+			if ( is_array( $from ) ) {
+				$snap = $from;
+			}
+		}
+		if ( '' === self::sanitize_id( (string) ( $snap['provider'] ?? '' ) ) ) {
+			$provider = self::provider_from_builder( $builder );
+			if ( '' !== $provider ) {
+				$snap['provider'] = $provider;
+			}
 		}
 
-		return array();
+		return $snap;
+	}
+
+	/**
+	 * WordPress 7.2 keeps the provider on the parent builder's model resolver.
+	 * Prompt_Snapshot cannot see that private parent property, so read it here.
+	 *
+	 * @param mixed $builder Prompt builder.
+	 */
+	private static function provider_from_builder( $builder ): string {
+		if ( ! is_object( $builder ) ) {
+			return '';
+		}
+		try {
+			$ref = new \ReflectionClass( $builder );
+			while ( $ref && ! $ref->hasProperty( 'builder' ) ) {
+				$parent = $ref->getParentClass();
+				$ref    = $parent instanceof \ReflectionClass ? $parent : null;
+			}
+			if ( ! $ref || ! $ref->hasProperty( 'builder' ) ) {
+				return '';
+			}
+			$prop = $ref->getProperty( 'builder' );
+			$prop->setAccessible( true );
+			$sdk = $prop->getValue( $builder );
+			if ( ! is_object( $sdk ) ) {
+				return '';
+			}
+			$direct = self::read_string_prop( $sdk, 'providerIdOrClassName' );
+			if ( '' !== $direct ) {
+				return $direct;
+			}
+			$resolver = self::read_object_prop( $sdk, 'modelResolver' );
+			if ( null === $resolver ) {
+				return '';
+			}
+
+			return self::read_string_prop( $resolver, 'providerIdOrClassName' );
+		} catch ( \Throwable $e ) {
+			return '';
+		}
+	}
+
+	private static function read_string_prop( object $object, string $name ): string {
+		$ref = new \ReflectionClass( $object );
+		if ( ! $ref->hasProperty( $name ) ) {
+			return '';
+		}
+		$prop = $ref->getProperty( $name );
+		$prop->setAccessible( true );
+		$val = $prop->getValue( $object );
+
+		return is_string( $val ) ? $val : '';
+	}
+
+	/**
+	 * @return object|null
+	 */
+	private static function read_object_prop( object $object, string $name ) {
+		$ref = new \ReflectionClass( $object );
+		if ( ! $ref->hasProperty( $name ) ) {
+			return null;
+		}
+		$prop = $ref->getProperty( $name );
+		$prop->setAccessible( true );
+		$val = $prop->getValue( $object );
+
+		return is_object( $val ) ? $val : null;
 	}
 
 	/**
